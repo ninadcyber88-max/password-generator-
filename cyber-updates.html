@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="mr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberShield // Live Cyber Updates (World & India)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .vault-grid {
+      background-size: 40px 40px;
+      background-image:
+        linear-gradient(to right, rgba(6, 182, 212, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(6, 182, 212, 0.08) 1px, transparent 1px);
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-cyan-500 selection:text-slate-950 vault-grid font-sans">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur-xl border-b border-cyan-500/30">
+    <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-lg sm:text-2xl font-extrabold font-mono uppercase tracking-wider bg-gradient-to-r from-teal-300 via-cyan-300 to-sky-400 bg-clip-text text-transparent">
+          🛡️ Live Cyber Threat Updates
+        </h1>
+        <p id="auto-status" class="text-[11px] sm:text-xs font-mono text-slate-400">
+          Block A (World) व Block B (India) दर ३ मिनिटांनी आपोआप अपडेट होतात...
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          type="button"
+          onclick="fetchAllFeeds()"
+          class="px-3.5 py-2 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-cyan-300 font-mono text-xs uppercase tracking-wider transition cursor-pointer"
+        >
+          ↻ Refresh Now
+        </button>
+        <a
+          href="/index.html"
+          class="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-mono text-xs uppercase tracking-wider transition"
+        >
+          ← Vault
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Search & Official India Links -->
+  <section class="max-w-7xl mx-auto px-4 pt-5 space-y-3">
+    <div class="bg-slate-900/80 border border-slate-800 rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+      <span class="text-amber-300">🇮🇳 अधिकृत संदर्भ:</span>
+      <div class="flex flex-wrap gap-4">
+        <a href="https://www.cert-in.org.in/" target="_blank" rel="noreferrer" class="text-sky-400 hover:underline">CERT-In</a>
+        <a href="https://cybercrime.gov.in/" target="_blank" rel="noreferrer" class="text-sky-400 hover:underline">Cyber Crime Portal (1930)</a>
+        <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noreferrer" class="text-sky-400 hover:underline">CISA KEV</a>
+      </div>
+    </div>
+
+    <input
+      id="search-input"
+      type="text"
+      oninput="renderBlocks()"
+      placeholder="CVE, Ransomware, CERT-In, Data Breach, Phishing किंवा कोणताही शब्द शोधा..."
+      class="w-full px-4 py-2.5 bg-slate-900/90 border border-cyan-500/30 rounded-xl text-sm font-mono text-cyan-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+    />
+  </section>
+
+  <!-- Two Blocks: Block A (World) & Block B (India) -->
+  <main class="max-w-7xl mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-2 gap-5">
+
+    <!-- BLOCK A: WORLD LIVE CYBER NEWS -->
+    <section class="bg-slate-900/85 border-2 border-cyan-400/35 rounded-2xl overflow-hidden flex flex-col shadow-[0_0_35px_rgba(6,182,212,0.15)]">
+      <div class="px-4 py-3 bg-cyan-950/60 border-b border-cyan-500/30 flex items-center justify-between">
+        <h2 class="font-mono text-sm sm:text-base font-bold text-cyan-300 uppercase tracking-wider">
+          [ Block A ] 🌍 World Live Cyber News
+        </h2>
+        <span id="world-badge" class="px-2.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 font-mono text-xs">
+          0 Updates
+        </span>
+      </div>
+      <div id="block-a-list" class="p-4 space-y-3 max-h-[70vh] overflow-y-auto">
+        <p class="text-center font-mono text-xs text-slate-400 py-8">जागतिक सायबर बातम्या लोड होत आहेत...</p>
+      </div>
+    </section>
+
+    <!-- BLOCK B: LIVE CYBER NEWS IN INDIA -->
+    <section class="bg-slate-900/85 border-2 border-amber-400/35 rounded-2xl overflow-hidden flex flex-col shadow-[0_0_35px_rgba(251,191,36,0.12)]">
+      <div class="px-4 py-3 bg-amber-950/45 border-b border-amber-500/30 flex items-center justify-between">
+        <h2 class="font-mono text-sm sm:text-base font-bold text-amber-300 uppercase tracking-wider">
+          [ Block B ] 🇮🇳 Live Cyber News in India
+        </h2>
+        <span id="india-badge" class="px-2.5 py-0.5 rounded bg-amber-500/15 text-amber-300 font-mono text-xs">
+          0 Updates
+        </span>
+      </div>
+      <div id="block-b-list" class="p-4 space-y-3 max-h-[70vh] overflow-y-auto">
+        <p class="text-center font-mono text-xs text-slate-400 py-8">भारतातील सायबर बातम्या लोड होत आहेत...</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const WORLD_SOURCES = [
+      { name: "The Hacker News", url: "https://feeds.feedburner.com/TheHackersNews" },
+      { name: "BleepingComputer", url: "https://www.bleepingcomputer.com/feed/" },
+      { name: "CISA Alerts", url: "https://www.cisa.gov/cybersecurity-advisories/all.xml" }
+    ];
+
+    const INDIA_SOURCES = [
+      {
+        name: "India Cyber Security",
+        url: "https://news.google.com/rss/search?q=cyber+security+OR+CERT-In+OR+cyber+attack+India&hl=en-IN&gl=IN&ceid=IN:en"
+      },
+      {
+        name: "India Cyber Crime & Breach",
+        url: "https://news.google.com/rss/search?q=data+breach+OR+ransomware+OR+cyber+fraud+India&hl=en-IN&gl=IN&ceid=IN:en"
+      },
+      {
+        name: "Seqrite India Intel",
+        url: "https://www.seqrite.com/blog/feed/"
+      }
+    ];
+
+    let worldData = [];
+    let indiaData = [];
+
+    function parseXml(xmlText, sourceName) {
+      const doc = new DOMParser().parseFromString(xmlText, "text/xml");
+      const entries = Array.from(doc.querySelectorAll("item, entry"));
+      return entries.slice(0, 12).map((el) => {
+        const title = el.querySelector("title")?.textContent?.trim() || "Cyber Advisory";
+        const linkEl = el.querySelector("link");
+        const link = linkEl?.getAttribute("href") || linkEl?.textContent?.trim() || "#";
+        const rawDate = el.querySelector("pubDate, updated, published")?.textContent || "";
+        const date = rawDate ? new Date(rawDate) : new Date();
+        const rawSummary = el.querySelector("description, summary, content")?.textContent || "";
+        const cleanSummary = rawSummary.replace(/<[^>]*>?/gm, "").trim();
+        const summary = cleanSummary ? cleanSummary.slice(0, 140) + "..." : "अधिक माहितीसाठी बातमी उघडा.";
+        return { source: sourceName, title, link, date, summary };
+      });
+    }
+
+    async function loadSource(src) {
+      try {
+        const r = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(src.url)}`);
+        const d = await r.json();
+        if (d && d.status === "ok" && Array.isArray(d.items) && d.items.length > 0) {
+          return d.items.slice(0, 12).map((item) => {
+            const clean = (item.description || "").replace(/<[^>]*>?/gm, "").trim();
+            return {
+              source: src.name,
+              title: item.title || "Cyber Update",
+              link: item.link || "#",
+              date: item.pubDate ? new Date(item.pubDate) : new Date(),
+              summary: clean ? clean.slice(0, 140) + "..." : "अधिक माहितीसाठी बातमी उघडा."
+            };
+          });
+        }
+      } catch (_) {}
+
+      try {
+        const fallback = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(src.url)}`);
+        if (fallback.ok) {
+          const xml = await fallback.text();
+          return parseXml(xml, src.name);
+        }
+      } catch (_) {}
+
+      return [];
+    }
+
+    function cleanAndSort(list) {
+      const seen = new Set();
+      return list
+        .filter((item) => {
+          const key = item.title.toLowerCase().trim();
+          if (seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        })
+        .sort((a, b) => b.date - a.date);
+    }
+
+    async function fetchAllFeeds() {
+      const status = document.getElementById("auto-status");
+      if (status) status.textContent = "ताज्या जागतिक व भारतीय सायबर बातम्या अपडेट होत आहेत...";
+
+      const [wRes, iRes] = await Promise.all([
+        Promise.all(WORLD_SOURCES.map(loadSource)),
+        Promise.all(INDIA_SOURCES.map(loadSource))
+      ]);
+
+      worldData = cleanAndSort(wRes.flat());
+      indiaData = cleanAndSort(iRes.flat());
+
+      if (status) {
+        status.textContent = `शेवटचे ऑटो-अपडेट: ${new Date().toLocaleTimeString("mr-IN")} (दर ३ मिनिटांनी आपोआप रिफ्रेश होते)`;
+      }
+      renderBlocks();
+    }
+
+    function renderList(items, badgeClasses) {
+      if (!items.length) {
+        return `<p class="text-center font-mono text-xs text-slate-400 py-8">सध्या बातम्या उपलब्ध नाहीत. "↻ Refresh Now" दाबा.</p>`;
+      }
+
+      return items.slice(0, 20).map((item) => `
+        <article class="p-3.5 rounded-xl bg-slate-950/85 border border-slate-800 hover:border-cyan-500/40 transition space-y-1.5">
+          <div class="flex items-center justify-between gap-2 text-[11px] font-mono">
+            <span class="px-2 py-0.5 rounded border ${badgeClasses} truncate max-w-[65%]">${item.source}</span>
+            <span class="text-slate-500 whitespace-nowrap">${isNaN(item.date.getTime()) ? "" : item.date.toLocaleDateString("en-IN")}</span>
+          </div>
+          <a href="${item.link}" target="_blank" rel="noreferrer" class="block text-sm font-semibold text-slate-100 hover:text-cyan-300 leading-snug">
+            ${item.title}
+          </a>
+          <p class="text-xs text-slate-400 leading-relaxed">${item.summary}</p>
+        </article>
+      `).join("");
+    }
+
+    function renderBlocks() {
+      const q = (document.getElementById("search-input")?.value || "").trim().toLowerCase();
+
+      const wFiltered = worldData.filter(
+        (x) => x.title.toLowerCase().includes(q) || x.summary.toLowerCase().includes(q)
+      );
+      const iFiltered = indiaData.filter(
+        (x) => x.title.toLowerCase().includes(q) || x.summary.toLowerCase().includes(q)
+      );
+
+      document.getElementById("world-badge").textContent = `${wFiltered.length} Updates`;
+      document.getElementById("india-badge").textContent = `${iFiltered.length} Updates`;
+
+      document.getElementById("block-a-list").innerHTML = renderList(
+        wFiltered,
+        "bg-cyan-500/10 text-cyan-300 border-cyan-500/25"
+      );
+      document.getElementById("block-b-list").innerHTML = renderList(
+        iFiltered,
+        "bg-amber-500/10 text-amber-300 border-amber-500/25"
+      );
+    }
+
+    fetchAllFeeds();
+    setInterval(fetchAllFeeds, 180000); // दर ३ मिनिटांनी आपोआप अपडेट
+  </script>
+</body>
+</html>
