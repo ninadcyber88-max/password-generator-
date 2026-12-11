@@ -16,7 +16,6 @@
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-cyan-500 selection:text-slate-950 vault-grid font-sans">
 
-  <!-- Top Navigation Header -->
   <header class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur-xl border-b border-cyan-500/30">
     <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div>
@@ -37,7 +36,7 @@
           ↻ Refresh Now
         </button>
         <a
-          href="/index.html"
+          href="./index.html"
           class="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-mono text-xs uppercase tracking-wider transition"
         >
           ← Vault
@@ -46,7 +45,6 @@
     </div>
   </header>
 
-  <!-- Search & Official India Links -->
   <section class="max-w-7xl mx-auto px-4 pt-5 space-y-3">
     <div class="bg-slate-900/80 border border-slate-800 rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
       <span class="text-amber-300">🇮🇳 अधिकृत संदर्भ:</span>
@@ -66,7 +64,6 @@
     />
   </section>
 
-  <!-- Two Blocks: Block A (World) & Block B (India) -->
   <main class="max-w-7xl mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-2 gap-5">
 
     <!-- BLOCK A: WORLD LIVE CYBER NEWS -->
@@ -244,7 +241,7 @@
     }
 
     fetchAllFeeds();
-    setInterval(fetchAllFeeds, 180000); // दर ३ मिनिटांनी आपोआप अपडेट
+    setInterval(fetchAllFeeds, 180000);
   </script>
 </body>
 </html>
