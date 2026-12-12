@@ -1,0 +1,20 @@
+services:
+  kali-novnc:
+    image: kalilinux/kali-rolling
+    container_name: kali-novnc
+    ports:
+      - "6080:6080"
+    command: >
+      bash -c "
+      apt-get update &&
+      DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends
+      xfce4 xfce4-terminal dbus-x11 novnc websockify tightvncserver curl procps &&
+      mkdir -p /root/.vnc &&
+      echo 'kalipass' | vncpasswd -f > /root/.vnc/passwd &&
+      chmod 600 /root/.vnc/passwd &&
+      printf '#!/bin/bash\nunset SESSION_MANAGER\nunset DBUS_SESSION_BUS_ADDRESS\nstartxfce4 &\n' > /root/.vnc/xstartup &&
+      chmod +x /root/.vnc/xstartup &&
+      vncserver :1 -geometry 1280x720 -depth 24 &&
+      websockify --web=/usr/share/novnc/ 6080 localhost:5901 &
+      tail -f /dev/null
+      "
