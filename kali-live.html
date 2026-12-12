@@ -1,4 +1,259 @@
-services:
+<!DOCTYPE html>
+<html lang="mr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>सायबरशील्ड // पूर्ण Kali Linux GUI Desktop</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .vault-grid {
+      background-size: 40px 40px;
+      background-image:
+        linear-gradient(to right, rgba(6, 182, 212, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(6, 182, 212, 0.08) 1px, transparent 1px);
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-cyan-500 selection:text-slate-950 vault-grid font-sans flex flex-col">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur-xl border-b border-cyan-500/30">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-base sm:text-xl font-extrabold font-mono uppercase tracking-wider bg-gradient-to-r from-teal-300 via-cyan-300 to-sky-400 bg-clip-text text-transparent">
+          🐉 पूर्ण Kali Linux GUI Desktop
+        </h1>
+        <p id="status-bar" class="text-[11px] font-mono text-slate-400">
+          GitHub Codespaces / Tailscale noVNC URL जोडून पूर्ण Kali GUI चालवा
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <a
+          href="./cyber-updates.html"
+          class="px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-300 font-mono text-xs transition"
+        >
+          🛡️ सायबर अपडेट्स
+        </a>
+        <a
+          href="./index.html"
+          class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-mono text-xs transition"
+        >
+          ← वॉल्ट
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Connection Bar -->
+  <section class="max-w-7xl w-full mx-auto px-4 pt-4 space-y-3">
+    <div class="bg-slate-900/90 border border-cyan-500/30 rounded-2xl p-3.5 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+      <div class="flex flex-wrap gap-2">
+        <button
+          id="btn-gui"
+          type="button"
+          onclick="setView('gui')"
+          class="px-3.5 py-2 rounded-lg bg-emerald-400 text-slate-950 font-mono text-xs font-bold uppercase cursor-pointer"
+        >
+          🖥️ Kali GUI Desktop (noVNC)
+        </button>
+        <button
+          id="btn-shell"
+          type="button"
+          onclick="setView('shell')"
+          class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/30 font-mono text-xs font-semibold uppercase cursor-pointer"
+        >
+          ⌨️ Quick Web Shell
+        </button>
+      </div>
+
+      <div class="flex flex-1 max-w-2xl gap-2">
+        <input
+          id="novnc-url"
+          type="url"
+          placeholder="https://<codespace>-6080.app.github.dev/vnc.html किंवा Tailscale URL पेस्ट करा"
+          class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-xs font-mono text-cyan-200 placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+        />
+        <button
+          type="button"
+          onclick="connectKaliGui()"
+          class="px-4 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-mono text-xs font-bold uppercase whitespace-nowrap cursor-pointer"
+        >
+          Connect
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="max-w-7xl w-full mx-auto px-4 py-4 flex-1 flex flex-col">
+
+    <!-- FULL KALI GUI DESKTOP VIEW -->
+    <div id="gui-panel" class="flex-1 flex flex-col bg-slate-950 border-2 border-emerald-500/40 rounded-2xl overflow-hidden shadow-[0_0_40px_rgba(16,185,129,0.18)]">
+      <div class="px-4 py-2 bg-slate-900 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+        <span class="text-emerald-300">XFCE4 Kali Linux GUI (Port 6080 / VNC Password: <b class="text-amber-300">kalipass</b>)</span>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="reloadKaliGui()"
+            class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-cyan-300 text-[11px] cursor-pointer"
+          >
+            ↻ Reload
+          </button>
+          <a
+            id="external-kali-link"
+            href="#"
+            target="_blank"
+            rel="noreferrer"
+            class="px-2.5 py-1 rounded bg-cyan-500/15 text-cyan-300 text-[11px] hover:underline"
+          >
+            नवीन टॅबमध्ये उघडा ↗
+          </a>
+        </div>
+      </div>
+
+      <div id="gui-placeholder" class="p-6 sm:p-10 text-center space-y-4 my-auto">
+        <div class="text-4xl">🐉</div>
+        <h2 class="text-lg font-bold font-mono text-cyan-300">पूर्ण Kali Linux GUI Desktop येथे लोड होईल</h2>
+        <p class="text-xs sm:text-sm text-slate-400 max-w-2xl mx-auto leading-relaxed">
+          १. GitHub Codespaces मध्ये <code class="text-cyan-300">docker compose up -d</code> चालवा.<br/>
+          २. <b>PORTS</b> टॅबमध्ये पोर्ट <b>6080</b> ला <b>Public</b> करा आणि URL च्या शेवटी <code class="text-amber-300">/vnc.html</code> जोडून वरील बॉक्समध्ये पेस्ट करा.<br/>
+          ३. <b>Connect</b> दाबा आणि VNC पासवर्ड <code class="text-emerald-300">kalipass</code> टाकून पूर्ण Kali Desktop वापरा.
+        </p>
+      </div>
+
+      <iframe
+        id="kali-gui-frame"
+        title="Kali Linux Full GUI Desktop"
+        class="hidden w-full h-[74vh] border-0 bg-black"
+        allow="clipboard-read; clipboard-write; fullscreen"
+      ></iframe>
+    </div>
+
+    <!-- QUICK WEB SHELL VIEW -->
+    <div id="shell-panel" onclick="document.getElementById('shell-cmd').focus()" class="hidden flex-1 flex-col bg-slate-950 border-2 border-cyan-500/40 rounded-2xl overflow-hidden">
+      <div class="px-4 py-2 bg-slate-900 border-b border-slate-800 flex items-center justify-between text-xs font-mono">
+        <span class="text-cyan-300">root@kali-gui:~# (Quick Terminal)</span>
+        <button
+          type="button"
+          onclick="document.getElementById('shell-log').innerHTML = ''"
+          class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] cursor-pointer"
+        >
+          Clear
+        </button>
+      </div>
+      <div class="p-4 font-mono text-xs sm:text-sm text-emerald-400 space-y-1.5 overflow-y-auto h-[68vh] cursor-text">
+        <p class="text-slate-400">Type <span class="text-amber-300">help</span>, <span class="text-cyan-300">compose</span> (shows docker-compose.yml), <span class="text-cyan-300">ip</span>, or <span class="text-cyan-300">sha256 &lt;text&gt;</span>.</p>
+        <div id="shell-log" class="space-y-1.5"></div>
+        <div class="flex items-center gap-2 pt-1">
+          <span class="text-rose-400 font-bold">┌──(root㉿kali)-[~] └─#</span>
+          <input
+            id="shell-cmd"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            onkeydown="runShell(event)"
+            class="w-full bg-transparent text-slate-100 outline-none font-mono"
+          />
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    const STORAGE_KEY = "cybershield_kali_novnc_url";
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        document.getElementById("novnc-url").value = saved;
+        connectKaliGui(false);
+      }
+    });
+
+    function setView(mode) {
+      const guiPanel = document.getElementById("gui-panel");
+      const shellPanel = document.getElementById("shell-panel");
+      const btnGui = document.getElementById("btn-gui");
+      const btnShell = document.getElementById("btn-shell");
+
+      if (mode === "gui") {
+        guiPanel.classList.remove("hidden");
+        guiPanel.classList.add("flex");
+        shellPanel.classList.add("hidden");
+        btnGui.className = "px-3.5 py-2 rounded-lg bg-emerald-400 text-slate-950 font-mono text-xs font-bold uppercase cursor-pointer";
+        btnShell.className = "px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/30 font-mono text-xs font-semibold uppercase cursor-pointer";
+      } else {
+        guiPanel.classList.add("hidden");
+        shellPanel.classList.remove("hidden");
+        shellPanel.classList.add("flex");
+        btnShell.className = "px-3.5 py-2 rounded-lg bg-cyan-500 text-slate-950 font-mono text-xs font-bold uppercase cursor-pointer";
+        btnGui.className = "px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/30 font-mono text-xs font-semibold uppercase cursor-pointer";
+      }
+    }
+
+    function normalizeNovncUrl(rawUrl) {
+      let clean = rawUrl.trim();
+      if (!/^https?:\/\//i.test(clean)) {
+        clean = "https://" + clean;
+      }
+      if (!clean.includes("/vnc.html")) {
+        clean = clean.replace(/\/+$/, "") + "/vnc.html";
+      }
+      return clean;
+    }
+
+    function connectKaliGui(showAlert = true) {
+      const input = document.getElementById("novnc-url");
+      const raw = input.value.trim();
+      if (!raw) {
+        if (showAlert) alert("कृपया आधी noVNC / Codespaces URL पेस्ट करा.");
+        return;
+      }
+      const finalUrl = normalizeNovncUrl(raw);
+      input.value = finalUrl;
+      localStorage.setItem(STORAGE_KEY, finalUrl);
+
+      setView("gui");
+      document.getElementById("gui-placeholder").classList.add("hidden");
+      const frame = document.getElementById("kali-gui-frame");
+      frame.classList.remove("hidden");
+      frame.src = finalUrl;
+
+      document.getElementById("external-kali-link").href = finalUrl;
+      document.getElementById("status-bar").textContent = "कनेक्ट केले: " + finalUrl;
+    }
+
+    function reloadKaliGui() {
+      const frame = document.getElementById("kali-gui-frame");
+      if (frame && frame.src) {
+        frame.src = frame.src;
+      }
+    }
+
+    async function runShell(e) {
+      if (e.key !== "Enter") return;
+      const cmdEl = document.getElementById("shell-cmd");
+      const logEl = document.getElementById("shell-log");
+      const line = cmdEl.value.trim();
+      cmdEl.value = "";
+      if (!line) return;
+
+      const addLine = (html) => {
+        const d = document.createElement("div");
+        d.innerHTML = html;
+        logEl.appendChild(d);
+      };
+
+      addLine(`<span class="text-rose-400">┌──(root㉿kali)-[~] └─#</span> <span class="text-slate-100">${line}</span>`);
+      const [cmd, ...rest] = line.split(/\s+/);
+      const arg = rest.join(" ");
+
+      if (cmd === "help") {
+        addLine(`<span class="text-cyan-300">Commands: help, compose, ip, sha256 &lt;text&gt;, clear</span>`);
+      } else if (cmd === "compose") {
+        addLine(`<pre class="text-amber-300 text-xs overflow-x-auto bg-slate-900 p-2 rounded">services:
   kali-novnc:
     image: kalilinux/kali-rolling
     container_name: kali-novnc
@@ -12,9 +267,34 @@ services:
       mkdir -p /root/.vnc &&
       echo 'kalipass' | vncpasswd -f > /root/.vnc/passwd &&
       chmod 600 /root/.vnc/passwd &&
-      printf '#!/bin/bash\nunset SESSION_MANAGER\nunset DBUS_SESSION_BUS_ADDRESS\nstartxfce4 &\n' > /root/.vnc/xstartup &&
+      printf '#!/bin/bash\\nunset SESSION_MANAGER\\nunset DBUS_SESSION_BUS_ADDRESS\\nstartxfce4 &\\n' > /root/.vnc/xstartup &&
       chmod +x /root/.vnc/xstartup &&
       vncserver :1 -geometry 1280x720 -depth 24 &&
       websockify --web=/usr/share/novnc/ 6080 localhost:5901 &
       tail -f /dev/null
-      "
+      "</pre>`);
+      } else if (cmd === "ip") {
+        try {
+          const r = await fetch("https://api.ipify.org?format=json");
+          const j = await r.json();
+          addLine(`<span class="text-cyan-300">IP: ${j.ip}</span>`);
+        } catch {
+          addLine(`<span class="text-rose-400">IP fetch failed.</span>`);
+        }
+      } else if (cmd === "sha256") {
+        if (!arg) {
+          addLine(`<span class="text-amber-300">Usage: sha256 &lt;text&gt;</span>`);
+        } else {
+          const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(arg));
+          const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+          addLine(`<span class="text-cyan-300">SHA-256: ${hex}</span>`);
+        }
+      } else if (cmd === "clear") {
+        logEl.innerHTML = "";
+      } else {
+        addLine(`<span class="text-rose-400">Command not found: ${cmd}</span>`);
+      }
+    }
+  </script>
+</body>
+</html>
