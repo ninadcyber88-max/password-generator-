@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CyberShield // Live Cyber Updates (World & India)</title>
+  <title>सायबरशील्ड // लाइव्ह सायबर अपडेट्स (जग आणि भारत)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     .vault-grid {
@@ -16,14 +16,15 @@
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-cyan-500 selection:text-slate-950 vault-grid font-sans">
 
+  <!-- शीर्ष नेव्हिगेशन बार -->
   <header class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur-xl border-b border-cyan-500/30">
     <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div>
-        <h1 class="text-lg sm:text-2xl font-extrabold font-mono uppercase tracking-wider bg-gradient-to-r from-teal-300 via-cyan-300 to-sky-400 bg-clip-text text-transparent">
-          🛡️ Live Cyber Threat Updates
+        <h1 class="text-lg sm:text-2xl font-extrabold tracking-wide bg-gradient-to-r from-teal-300 via-cyan-300 to-sky-400 bg-clip-text text-transparent">
+          🛡️ लाइव्ह सायबर सुरक्षा अपडेट्स (मराठी)
         </h1>
-        <p id="auto-status" class="text-[11px] sm:text-xs font-mono text-slate-400">
-          Block A (World) व Block B (India) दर ३ मिनिटांनी आपोआप अपडेट होतात...
+        <p id="auto-status" class="text-[11px] sm:text-xs text-slate-400">
+          विभाग अ (जग) व विभाग ब (भारत) दर ३ मिनिटांनी आपोआप मराठीत अपडेट होतात...
         </p>
       </div>
 
@@ -31,27 +32,28 @@
         <button
           type="button"
           onclick="fetchAllFeeds()"
-          class="px-3.5 py-2 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-cyan-300 font-mono text-xs uppercase tracking-wider transition cursor-pointer"
+          class="px-3.5 py-2 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-cyan-300 text-xs font-semibold tracking-wide transition cursor-pointer"
         >
-          ↻ Refresh Now
+          ↻ आत्ता रिफ्रेश करा
         </button>
         <a
           href="./index.html"
-          class="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-mono text-xs uppercase tracking-wider transition"
+          class="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-semibold tracking-wide transition"
         >
-          ← Vault
+          ← पासवर्ड वॉल्ट
         </a>
       </div>
     </div>
   </header>
 
+  <!-- अधिकृत सरकारी दुवे व शोध बॉक्स -->
   <section class="max-w-7xl mx-auto px-4 pt-5 space-y-3">
-    <div class="bg-slate-900/80 border border-slate-800 rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-      <span class="text-amber-300">🇮🇳 अधिकृत संदर्भ:</span>
+    <div class="bg-slate-900/80 border border-slate-800 rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <span class="text-amber-300 font-semibold">🇮🇳 अधिकृत सायबर सुरक्षा संदर्भ:</span>
       <div class="flex flex-wrap gap-4">
-        <a href="https://www.cert-in.org.in/" target="_blank" rel="noreferrer" class="text-sky-400 hover:underline">CERT-In</a>
-        <a href="https://cybercrime.gov.in/" target="_blank" rel="noreferrer" class="text-sky-400 hover:underline">Cyber Crime Portal (1930)</a>
-        <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noreferrer" class="text-sky-400 hover:underline">CISA KEV</a>
+        <a href="https://www.cert-in.org.in/" target="_blank" rel="noreferrer" class="text-sky-400 hover:underline">CERT-In (भारत)</a>
+        <a href="https://cybercrime.gov.in/" target="_blank" rel="noreferrer" class="text-sky-400 hover:underline">राष्ट्रीय सायबर गुन्हे पोर्टल (१९३०)</a>
+        <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noreferrer" class="text-sky-400 hover:underline">CISA सुरक्षा इशारे</a>
       </div>
     </div>
 
@@ -59,40 +61,41 @@
       id="search-input"
       type="text"
       oninput="renderBlocks()"
-      placeholder="CVE, Ransomware, CERT-In, Data Breach, Phishing किंवा कोणताही शब्द शोधा..."
-      class="w-full px-4 py-2.5 bg-slate-900/90 border border-cyan-500/30 rounded-xl text-sm font-mono text-cyan-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+      placeholder="सायबर हल्ला, रॅन्समवेअर, फिशिंग, डेटा लीक, CERT-In किंवा CVE शोधा..."
+      class="w-full px-4 py-2.5 bg-slate-900/90 border border-cyan-500/30 rounded-xl text-sm text-cyan-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400"
     />
   </section>
 
+  <!-- दोन मुख्य विभाग: विभाग अ (जग) आणि विभाग ब (भारत) -->
   <main class="max-w-7xl mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-2 gap-5">
 
-    <!-- BLOCK A: WORLD LIVE CYBER NEWS -->
+    <!-- विभाग अ: जागतिक लाइव्ह सायबर बातम्या -->
     <section class="bg-slate-900/85 border-2 border-cyan-400/35 rounded-2xl overflow-hidden flex flex-col shadow-[0_0_35px_rgba(6,182,212,0.15)]">
       <div class="px-4 py-3 bg-cyan-950/60 border-b border-cyan-500/30 flex items-center justify-between">
-        <h2 class="font-mono text-sm sm:text-base font-bold text-cyan-300 uppercase tracking-wider">
-          [ Block A ] 🌍 World Live Cyber News
+        <h2 class="text-sm sm:text-base font-bold text-cyan-300 tracking-wide">
+          [ विभाग अ ] 🌍 जागतिक लाइव्ह सायबर बातम्या
         </h2>
-        <span id="world-badge" class="px-2.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 font-mono text-xs">
-          0 Updates
+        <span id="world-badge" class="px-2.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 text-xs font-medium">
+          ० अपडेट्स
         </span>
       </div>
       <div id="block-a-list" class="p-4 space-y-3 max-h-[70vh] overflow-y-auto">
-        <p class="text-center font-mono text-xs text-slate-400 py-8">जागतिक सायबर बातम्या लोड होत आहेत...</p>
+        <p class="text-center text-xs text-slate-400 py-8">जागतिक सायबर बातम्या मराठीत लोड होत आहेत...</p>
       </div>
     </section>
 
-    <!-- BLOCK B: LIVE CYBER NEWS IN INDIA -->
+    <!-- विभाग ब: भारतातील लाइव्ह सायबर बातम्या -->
     <section class="bg-slate-900/85 border-2 border-amber-400/35 rounded-2xl overflow-hidden flex flex-col shadow-[0_0_35px_rgba(251,191,36,0.12)]">
       <div class="px-4 py-3 bg-amber-950/45 border-b border-amber-500/30 flex items-center justify-between">
-        <h2 class="font-mono text-sm sm:text-base font-bold text-amber-300 uppercase tracking-wider">
-          [ Block B ] 🇮🇳 Live Cyber News in India
+        <h2 class="text-sm sm:text-base font-bold text-amber-300 tracking-wide">
+          [ विभाग ब ] 🇮🇳 भारतातील लाइव्ह सायबर बातम्या
         </h2>
-        <span id="india-badge" class="px-2.5 py-0.5 rounded bg-amber-500/15 text-amber-300 font-mono text-xs">
-          0 Updates
+        <span id="india-badge" class="px-2.5 py-0.5 rounded bg-amber-500/15 text-amber-300 text-xs font-medium">
+          ० अपडेट्स
         </span>
       </div>
       <div id="block-b-list" class="p-4 space-y-3 max-h-[70vh] overflow-y-auto">
-        <p class="text-center font-mono text-xs text-slate-400 py-8">भारतातील सायबर बातम्या लोड होत आहेत...</p>
+        <p class="text-center text-xs text-slate-400 py-8">भारतातील सायबर बातम्या मराठीत लोड होत आहेत...</p>
       </div>
     </section>
 
@@ -100,41 +103,65 @@
 
   <script>
     const WORLD_SOURCES = [
-      { name: "The Hacker News", url: "https://feeds.feedburner.com/TheHackersNews" },
-      { name: "BleepingComputer", url: "https://www.bleepingcomputer.com/feed/" },
-      { name: "CISA Alerts", url: "https://www.cisa.gov/cybersecurity-advisories/all.xml" }
+      { name: "द हॅकर न्यूज", url: "https://feeds.feedburner.com/TheHackersNews" },
+      { name: "ब्लीपिंग कॉम्प्युटर", url: "https://www.bleepingcomputer.com/feed/" },
+      { name: "CISA सुरक्षा इशारे", url: "https://www.cisa.gov/cybersecurity-advisories/all.xml" }
     ];
 
     const INDIA_SOURCES = [
       {
-        name: "India Cyber Security",
+        name: "भारत सायबर सुरक्षा (मराठी)",
+        url: "https://news.google.com/rss/search?q=%E0%A4%B8%E0%A4%BE%E0%A4%AF%E0%A4%AC%E0%A4%B0+%E0%A4%B9%E0%A4%B2%E0%A5%8D%E0%A4%B2%E0%A4%BE+OR+%E0%A4%B8%E0%A4%BE%E0%A4%AF%E0%A4%AC%E0%A4%B0+%E0%A4%B8%E0%A5%81%E0%A4%B0%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE+OR+%E0%A4%B8%E0%A4%BE%E0%A4%AF%E0%A4%AC%E0%A4%B0+%E0%A4%AB%E0%A4%B8%E0%A4%B5%E0%A4%A3%E0%A5%82%E0%A4%95&hl=mr&gl=IN&ceid=IN:mr"
+      },
+      {
+        name: "भारत सायबर सुरक्षा (CERT-In)",
         url: "https://news.google.com/rss/search?q=cyber+security+OR+CERT-In+OR+cyber+attack+India&hl=en-IN&gl=IN&ceid=IN:en"
       },
       {
-        name: "India Cyber Crime & Breach",
-        url: "https://news.google.com/rss/search?q=data+breach+OR+ransomware+OR+cyber+fraud+India&hl=en-IN&gl=IN&ceid=IN:en"
-      },
-      {
-        name: "Seqrite India Intel",
+        name: "सेक्राइट इंडिया इंटेल",
         url: "https://www.seqrite.com/blog/feed/"
       }
     ];
 
     let worldData = [];
     let indiaData = [];
+    const translationCache = new Map();
+
+    // इंग्रजी मजकूर आपोआप मराठीत भाषांतरित करणारे फंक्शन
+    async function translateToMarathi(text) {
+      if (!text) return "";
+      // जर मजकूर आधीच देवनागरी (मराठी) मध्ये असेल तर भाषांतर टाळा
+      if (/[\u0900-\u097F]/.test(text)) return text;
+      if (translationCache.has(text)) return translationCache.get(text);
+
+      try {
+        const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=mr&dt=t&q=${encodeURIComponent(text)}`;
+        const res = await fetch(url);
+        if (res.ok) {
+          const data = await res.json();
+          const translated = data[0].map((part) => part[0]).join("");
+          if (translated) {
+            translationCache.set(text, translated);
+            return translated;
+          }
+        }
+      } catch (_) {}
+
+      return text;
+    }
 
     function parseXml(xmlText, sourceName) {
       const doc = new DOMParser().parseFromString(xmlText, "text/xml");
       const entries = Array.from(doc.querySelectorAll("item, entry"));
-      return entries.slice(0, 12).map((el) => {
-        const title = el.querySelector("title")?.textContent?.trim() || "Cyber Advisory";
+      return entries.slice(0, 10).map((el) => {
+        const title = el.querySelector("title")?.textContent?.trim() || "सायबर सुरक्षा सूचना";
         const linkEl = el.querySelector("link");
         const link = linkEl?.getAttribute("href") || linkEl?.textContent?.trim() || "#";
         const rawDate = el.querySelector("pubDate, updated, published")?.textContent || "";
         const date = rawDate ? new Date(rawDate) : new Date();
         const rawSummary = el.querySelector("description, summary, content")?.textContent || "";
         const cleanSummary = rawSummary.replace(/<[^>]*>?/gm, "").trim();
-        const summary = cleanSummary ? cleanSummary.slice(0, 140) + "..." : "अधिक माहितीसाठी बातमी उघडा.";
+        const summary = cleanSummary ? cleanSummary.slice(0, 140) + "..." : "सविस्तर माहितीसाठी बातमी उघडा.";
         return { source: sourceName, title, link, date, summary };
       });
     }
@@ -144,14 +171,14 @@
         const r = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(src.url)}`);
         const d = await r.json();
         if (d && d.status === "ok" && Array.isArray(d.items) && d.items.length > 0) {
-          return d.items.slice(0, 12).map((item) => {
+          return d.items.slice(0, 10).map((item) => {
             const clean = (item.description || "").replace(/<[^>]*>?/gm, "").trim();
             return {
               source: src.name,
-              title: item.title || "Cyber Update",
+              title: item.title || "सायबर अपडेट",
               link: item.link || "#",
               date: item.pubDate ? new Date(item.pubDate) : new Date(),
-              summary: clean ? clean.slice(0, 140) + "..." : "अधिक माहितीसाठी बातमी उघडा."
+              summary: clean ? clean.slice(0, 140) + "..." : "सविस्तर माहितीसाठी बातमी उघडा."
             };
           });
         }
@@ -180,39 +207,66 @@
         .sort((a, b) => b.date - a.date);
     }
 
+    async function translateListItems(items) {
+      return Promise.all(
+        items.slice(0, 15).map(async (item) => {
+          const [mrTitle, mrSummary] = await Promise.all([
+            translateToMarathi(item.title),
+            translateToMarathi(item.summary)
+          ]);
+          return { ...item, title: mrTitle, summary: mrSummary };
+        })
+      );
+    }
+
     async function fetchAllFeeds() {
       const status = document.getElementById("auto-status");
-      if (status) status.textContent = "ताज्या जागतिक व भारतीय सायबर बातम्या अपडेट होत आहेत...";
+      if (status) status.textContent = "ताज्या जागतिक व भारतीय सायबर बातम्या मराठीत अपडेट होत आहेत...";
 
       const [wRes, iRes] = await Promise.all([
         Promise.all(WORLD_SOURCES.map(loadSource)),
         Promise.all(INDIA_SOURCES.map(loadSource))
       ]);
 
-      worldData = cleanAndSort(wRes.flat());
-      indiaData = cleanAndSort(iRes.flat());
+      const rawWorld = cleanAndSort(wRes.flat());
+      const rawIndia = cleanAndSort(iRes.flat());
+
+      // सर्व बातम्या मराठीत रूपांतरित करणे
+      [worldData, indiaData] = await Promise.all([
+        translateListItems(rawWorld),
+        translateListItems(rawIndia)
+      ]);
 
       if (status) {
-        status.textContent = `शेवटचे ऑटो-अपडेट: ${new Date().toLocaleTimeString("mr-IN")} (दर ३ मिनिटांनी आपोआप रिफ्रेश होते)`;
+        status.textContent = `शेवटचे मराठी ऑटो-अपडेट: ${new Date().toLocaleTimeString("mr-IN")} (दर ३ मिनिटांनी आपोआप रिफ्रेश होते)`;
       }
       renderBlocks();
     }
 
+    function toMarathiDigits(num) {
+      return String(num).replace(/\d/g, (d) => "०१२३४५६७८९"[d]);
+    }
+
     function renderList(items, badgeClasses) {
       if (!items.length) {
-        return `<p class="text-center font-mono text-xs text-slate-400 py-8">सध्या बातम्या उपलब्ध नाहीत. "↻ Refresh Now" दाबा.</p>`;
+        return `<p class="text-center text-xs text-slate-400 py-8">सध्या कोणतीही जुळणारी बातमी उपलब्ध नाही. "↻ आत्ता रिफ्रेश करा" दाबा.</p>`;
       }
 
-      return items.slice(0, 20).map((item) => `
+      return items.map((item) => `
         <article class="p-3.5 rounded-xl bg-slate-950/85 border border-slate-800 hover:border-cyan-500/40 transition space-y-1.5">
-          <div class="flex items-center justify-between gap-2 text-[11px] font-mono">
+          <div class="flex items-center justify-between gap-2 text-[11px]">
             <span class="px-2 py-0.5 rounded border ${badgeClasses} truncate max-w-[65%]">${item.source}</span>
-            <span class="text-slate-500 whitespace-nowrap">${isNaN(item.date.getTime()) ? "" : item.date.toLocaleDateString("en-IN")}</span>
+            <span class="text-slate-500 whitespace-nowrap">${isNaN(item.date.getTime()) ? "" : item.date.toLocaleDateString("mr-IN")}</span>
           </div>
           <a href="${item.link}" target="_blank" rel="noreferrer" class="block text-sm font-semibold text-slate-100 hover:text-cyan-300 leading-snug">
             ${item.title}
           </a>
           <p class="text-xs text-slate-400 leading-relaxed">${item.summary}</p>
+          <div class="pt-1 flex justify-end">
+            <a href="${item.link}" target="_blank" rel="noreferrer" class="text-[11px] text-cyan-400 hover:underline">
+              सविस्तर वाचा →
+            </a>
+          </div>
         </article>
       `).join("");
     }
@@ -227,8 +281,8 @@
         (x) => x.title.toLowerCase().includes(q) || x.summary.toLowerCase().includes(q)
       );
 
-      document.getElementById("world-badge").textContent = `${wFiltered.length} Updates`;
-      document.getElementById("india-badge").textContent = `${iFiltered.length} Updates`;
+      document.getElementById("world-badge").textContent = `${toMarathiDigits(wFiltered.length)} अपडेट्स`;
+      document.getElementById("india-badge").textContent = `${toMarathiDigits(iFiltered.length)} अपडेट्स`;
 
       document.getElementById("block-a-list").innerHTML = renderList(
         wFiltered,
@@ -241,7 +295,7 @@
     }
 
     fetchAllFeeds();
-    setInterval(fetchAllFeeds, 180000);
+    setInterval(fetchAllFeeds, 180000); // दर ३ मिनिटांनी आपोआप मराठीत अपडेट
   </script>
 </body>
 </html>
