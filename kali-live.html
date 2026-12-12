@@ -24,7 +24,7 @@
           🐉 पूर्ण Kali Linux GUI Desktop
         </h1>
         <p id="status-bar" class="text-[11px] font-mono text-slate-400">
-          GitHub Codespaces / Tailscale noVNC URL जोडून पूर्ण Kali GUI चालवा
+          GitHub Codespaces (Port 6080) किंवा Tailscale noVNC URL टाकून Connect करा
         </p>
       </div>
 
@@ -47,7 +47,7 @@
 
   <!-- Connection Bar -->
   <section class="max-w-7xl w-full mx-auto px-4 pt-4 space-y-3">
-    <div class="bg-slate-900/90 border border-cyan-500/30 rounded-2xl p-3.5 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+    <div class="bg-slate-900/90 border border-cyan-500/30 rounded-2xl p-3.5 space-y-3">
       <div class="flex flex-wrap gap-2">
         <button
           id="btn-gui"
@@ -67,21 +67,22 @@
         </button>
       </div>
 
-      <div class="flex flex-1 max-w-2xl gap-2">
+      <div class="flex flex-col sm:flex-row gap-2">
         <input
           id="novnc-url"
           type="url"
-          placeholder="https://<codespace>-6080.app.github.dev/vnc.html किंवा Tailscale URL पेस्ट करा"
-          class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-xs font-mono text-cyan-200 placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+          placeholder="उदा. https://<codespace>-6080.app.github.dev/vnc.html"
+          class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-lg text-xs font-mono text-cyan-200 placeholder-slate-500 focus:outline-none focus:border-cyan-400"
         />
         <button
           type="button"
           onclick="connectKaliGui()"
-          class="px-4 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-mono text-xs font-bold uppercase whitespace-nowrap cursor-pointer"
+          class="px-5 py-2.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-mono text-xs font-bold uppercase whitespace-nowrap cursor-pointer"
         >
           Connect
         </button>
       </div>
+      <p id="url-error" class="hidden text-xs font-mono text-rose-400"></p>
     </div>
   </section>
 
@@ -117,7 +118,7 @@
         <h2 class="text-lg font-bold font-mono text-cyan-300">पूर्ण Kali Linux GUI Desktop येथे लोड होईल</h2>
         <p class="text-xs sm:text-sm text-slate-400 max-w-2xl mx-auto leading-relaxed">
           १. GitHub Codespaces मध्ये <code class="text-cyan-300">docker compose up -d</code> चालवा.<br/>
-          २. <b>PORTS</b> टॅबमध्ये पोर्ट <b>6080</b> ला <b>Public</b> करा आणि URL च्या शेवटी <code class="text-amber-300">/vnc.html</code> जोडून वरील बॉक्समध्ये पेस्ट करा.<br/>
+          २. <b>PORTS</b> टॅबमध्ये पोर्ट <b>6080</b> ला <b>Public</b> करा आणि त्याची URL (उदा. <code class="text-amber-300">https://...6080.app.github.dev/vnc.html</code>) वरील बॉक्समध्ये पेस्ट करा.<br/>
           ३. <b>Connect</b> दाबा आणि VNC पासवर्ड <code class="text-emerald-300">kalipass</code> टाकून पूर्ण Kali Desktop वापरा.
         </p>
       </div>
@@ -162,15 +163,17 @@
   </main>
 
   <script>
-    const STORAGE_KEY = "cybershield_kali_novnc_url";
+    function showUrlError(msg) {
+      const el = document.getElementById("url-error");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
 
-    window.addEventListener("DOMContentLoaded", () => {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        document.getElementById("novnc-url").value = saved;
-        connectKaliGui(false);
-      }
-    });
+    function clearUrlError() {
+      const el = document.getElementById("url-error");
+      el.textContent = "";
+      el.classList.add("hidden");
+    }
 
     function setView(mode) {
       const guiPanel = document.getElementById("gui-panel");
@@ -204,16 +207,23 @@
       return clean;
     }
 
-    function connectKaliGui(showAlert = true) {
+    function connectKaliGui() {
+      clearUrlError();
       const input = document.getElementById("novnc-url");
       const raw = input.value.trim();
+
       if (!raw) {
-        if (showAlert) alert("कृपया आधी noVNC / Codespaces URL पेस्ट करा.");
+        showUrlError("! कृपया Codespaces (Port 6080) किंवा Tailscale noVNC URL बॉक्समध्ये पेस्ट करा.");
         return;
       }
+
+      if (raw.includes("ninad-password-guard.vercel.app")) {
+        showUrlError("! Vercel वेबसाइटची URL येथे चालणार नाही. Codespaces च्या Port 6080 ची लिंक टाका.");
+        return;
+      }
+
       const finalUrl = normalizeNovncUrl(raw);
       input.value = finalUrl;
-      localStorage.setItem(STORAGE_KEY, finalUrl);
 
       setView("gui");
       document.getElementById("gui-placeholder").classList.add("hidden");
