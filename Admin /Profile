@@ -1,0 +1,10 @@
+<!-- Page 5: Admin / Profile (Hidden unless role === 'admin') -->
+<section id="page-admin" class="page-section hidden rounded-3xl border border-emerald-400/40 bg-slate-900/85 backdrop-blur-xl p-6 sm:p-8 space-y-4">
+  <div class="flex items-center justify-between flex-wrap gap-2">
+    <h2 data-i18n="adminTitle" class="text-xl sm:text-2xl font-mono font-bold text-emerald-300">अ‍ॅडमिन / प्रोफाइल कन्सोल</h2>
+    <span class="px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/15 border border-emerald-400/40 text-emerald-300">ADMIN ACCESS</span>
+  </div>
+  <div id="adminProfileDetails" class="rounded-2xl bg-slate-950/80 border border-slate-700 p-4 text-sm font-mono text-slate-300">
+    <!-- Populated dynamically when Admin logs in -->
+  </div>
+</section>
