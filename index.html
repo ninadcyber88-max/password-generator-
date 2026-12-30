@@ -1,343 +1,380 @@
 <!DOCTYPE html>
-<html lang="mr" class="dark">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CYBER MATRIX — C | MATRIX — Ninad Pawar</title>
+  <title>CyberShield // Security Vault</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Noto Sans Devanagari"', 'Inter', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          }
-        }
-      }
-    };
-  </script>
   <style>
-    /* Security Vault Grid */
+    /* Security Safe Grid */
     .vault-grid {
       background-size: 40px 40px;
-      background-image:
+      background-image: 
         linear-gradient(to right, rgba(6, 182, 212, 0.08) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(6, 182, 212, 0.08) 1px, transparent 1px);
     }
-
-    /* Ambient Floating Orbs */
+    
+    /* Moving Floating Deep Ambient Background Orbs */
     @keyframes float-light-1 {
-      0% { transform: translate(-10%, -10%) scale(1); opacity: 0.28; }
-      33% { transform: translate(55vw, 30vh) scale(1.35); opacity: 0.55; }
+      0% { transform: translate(-10%, -10%) scale(1); opacity: 0.3; }
+      33% { transform: translate(55vw, 30vh) scale(1.4); opacity: 0.6; }
       66% { transform: translate(20vw, 70vh) scale(0.9); opacity: 0.35; }
-      100% { transform: translate(-10%, -10%) scale(1); opacity: 0.28; }
+      100% { transform: translate(-10%, -10%) scale(1); opacity: 0.3; }
     }
-    @keyframes float-light-2 {
-      0% { transform: translate(80vw, 80vh) scale(1.2); opacity: 0.32; }
-      33% { transform: translate(20vw, 40vh) scale(0.85); opacity: 0.6; }
-      66% { transform: translate(70vw, 10vh) scale(1.45); opacity: 0.28; }
-      100% { transform: translate(80vw, 80vh) scale(1.2); opacity: 0.32; }
-    }
-    .orb-1 { animation: float-light-1 20s ease-in-out infinite; }
-    .orb-2 { animation: float-light-2 24s ease-in-out infinite; }
 
-    /* Spinning Dashed Ring */
+    @keyframes float-light-2 {
+      0% { transform: translate(80vw, 80vh) scale(1.2); opacity: 0.35; }
+      33% { transform: translate(20vw, 40vh) scale(0.85); opacity: 0.65; }
+      66% { transform: translate(70vw, 10vh) scale(1.5); opacity: 0.3; }
+      100% { transform: translate(80vw, 80vh) scale(1.2); opacity: 0.35; }
+    }
+
+    .orb-1 {
+      animation: float-light-1 20s ease-in-out infinite;
+    }
+    .orb-2 {
+      animation: float-light-2 24s ease-in-out infinite;
+    }
+
+    /* Dial Rotation */
     @keyframes spin-slow {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
-    .animate-spin-slow { animation: spin-slow 28s linear infinite; }
-
-    /* Arial Black Clock Font */
-    .arial-black-clock {
-      font-family: 'Arial Black', 'Arial Bold', Gadget, sans-serif;
-      font-weight: 900;
+    .animate-spin-slow {
+      animation: spin-slow 28s linear infinite;
     }
-
-    /* Smooth Page Transition */
-    @keyframes pageFade {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .page-active {
-      display: block;
-      animation: pageFade 0.25s ease-out forwards;
-    }
-    .page-hidden {
-      display: none;
-    }
-
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #020617; }
-    ::-webkit-scrollbar-thumb { background: rgba(34, 211, 238, 0.35); border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(34, 211, 238, 0.6); }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-cyan-500 selection:text-slate-950 relative overflow-x-hidden font-sans">
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-cyan-500 selection:text-slate-950 flex items-center justify-center p-4 relative overflow-hidden font-sans">
 
-  <!-- Animated Cyan Particles Canvas -->
   <canvas id="cyberCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
   <div class="fixed inset-0 vault-grid pointer-events-none z-0"></div>
+
   <div class="fixed top-0 left-0 w-[550px] h-[550px] bg-cyan-500/20 rounded-full blur-[150px] pointer-events-none orb-1 z-0"></div>
   <div class="fixed top-0 left-0 w-[600px] h-[600px] bg-teal-400/20 rounded-full blur-[160px] pointer-events-none orb-2 z-0"></div>
 
-  <!-- Slow-Spinning Dashed Ring -->
   <div class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none z-0 opacity-20">
     <div class="w-[580px] h-[580px] border-2 border-dashed border-cyan-400 rounded-full animate-spin-slow flex items-center justify-center shadow-[0_0_50px_rgba(6,182,212,0.3)]">
       <div class="w-[420px] h-[420px] border border-teal-300/40 rounded-full border-t-transparent"></div>
     </div>
   </div>
 
-  <!-- Fixed Stable Top Header (2-Section Horizontal Layout) -->
-  <header class="fixed top-0 inset-x-0 z-40 bg-[#082638]/92 backdrop-blur-xl border-b border-cyan-400/35 shadow-[0_4px_30px_rgba(6,182,212,0.2)]">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3 flex flex-row items-center justify-between gap-2 sm:gap-4">
-      <!-- Left/Center Branding -->
-      <div class="flex-1 min-w-0 flex flex-col items-center justify-center text-center pr-1 sm:pr-2">
-        <div class="text-xl sm:text-4xl md:text-5xl font-extrabold tracking-[0.12em] sm:tracking-[0.2em] uppercase font-mono text-cyan-300 drop-shadow-[0_0_24px_rgba(34,211,238,0.65)] leading-tight whitespace-nowrap truncate max-w-full">
-          CYBER MATRIX
-        </div>
-        <div class="text-[11px] sm:text-lg md:text-xl font-bold font-mono text-slate-100 tracking-wider mt-0.5 whitespace-nowrap truncate max-w-full">
-          C <span class="text-rose-500 font-black mx-0.5 sm:mx-1">|</span> MATRIX — Ninad Pawar
-        </div>
-      </div>
+  <main class="w-full max-w-lg border-2 border-cyan-400/40 bg-slate-900/85 backdrop-blur-2xl rounded-3xl p-6 sm:p-8 shadow-[0_0_70px_rgba(6,182,212,0.25)] relative z-10 space-y-7">
+    
+    <div class="absolute top-3 left-3 w-2.5 h-2.5 rounded-full bg-cyan-300 shadow-[0_0_10px_rgba(34,211,238,1)]"></div>
+    <div class="absolute top-3 right-3 w-2.5 h-2.5 rounded-full bg-cyan-300 shadow-[0_0_10px_rgba(34,211,238,1)]"></div>
+    <div class="absolute bottom-3 left-3 w-2.5 h-2.5 rounded-full bg-cyan-300 shadow-[0_0_10px_rgba(34,211,238,1)]"></div>
+    <div class="absolute bottom-3 right-3 w-2.5 h-2.5 rounded-full bg-cyan-300 shadow-[0_0_10px_rgba(34,211,238,1)]"></div>
 
-      <!-- Right Edge Vertical Stack: Clock -> Language Switcher -> Auth Controls -->
-      <div class="shrink-0 flex flex-col items-end justify-center gap-1.5 sm:gap-2">
-        <!-- Top: Real-Time Clock & Date (Arial Black) -->
-        <div class="inline-flex flex-col items-end justify-center px-3 py-1 rounded-xl bg-slate-950/75 border border-cyan-400/35 shadow-[0_0_16px_rgba(6,182,212,0.18)]">
-          <div id="live-clock-time" class="arial-black-clock text-lg sm:text-xl md:text-2xl font-black text-cyan-300 tracking-wider leading-tight">--:--:--</div>
-          <div id="live-clock-date" class="arial-black-clock text-xs sm:text-sm md:text-base font-black text-cyan-300 tracking-wide leading-tight mt-0.5">---, -- --- ----</div>
-        </div>
-
-        <!-- Middle: Language Switcher -->
-        <div class="inline-flex items-center gap-1 p-0.5 rounded-full bg-slate-950/80 border border-cyan-500/30 text-[10px] sm:text-xs font-mono">
-          <button type="button" data-lang="mr" onclick="setLanguage('mr')" class="lang-btn px-2 py-0.5 rounded-full font-semibold transition">मराठी</button>
-          <button type="button" data-lang="en" onclick="setLanguage('en')" class="lang-btn px-2 py-0.5 rounded-full font-semibold transition">English</button>
-          <button type="button" data-lang="hi" onclick="setLanguage('hi')" class="lang-btn px-2 py-0.5 rounded-full font-semibold transition">हिंदी</button>
-        </div>
-
-        <!-- Bottom: Auth Controls -->
-        <div id="authControls" class="flex items-center justify-end gap-1.5 flex-wrap">
-          <div id="auth-guest-controls" class="flex items-center gap-1.5">
-            <button id="btn-header-login" type="button" onclick="openAuthModal('login')" class="px-2.5 py-1 rounded-lg text-[10px] sm:text-xs font-mono font-semibold bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 border border-cyan-400/40 transition whitespace-nowrap">
-              लॉगिन
-            </button>
-            <button id="btn-header-register" type="button" onclick="openAuthModal('register')" class="px-2.5 py-1 rounded-lg text-[10px] sm:text-xs font-mono font-semibold bg-gradient-to-r from-teal-400 to-cyan-400 hover:from-teal-300 hover:to-cyan-300 text-slate-950 transition shadow-[0_0_14px_rgba(34,211,238,0.3)] whitespace-nowrap">
-              नोंदणी
-            </button>
-          </div>
-          <div id="auth-user-controls" class="hidden items-center gap-1.5">
-            <span id="logged-user-badge" class="px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-mono border border-emerald-400/50 bg-emerald-500/15 text-emerald-300 whitespace-nowrap"></span>
-            <button id="btn-header-logout" type="button" onclick="logoutUser()" class="px-2.5 py-1 rounded-lg text-[10px] sm:text-xs font-mono font-semibold bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-400/40 transition whitespace-nowrap">
-              बाहेर पडा
-            </button>
-          </div>
-        </div>
-      </div>
+    <!-- Cyber Security Logo Clickable Link (Top Right) -->
+    <div class="flex justify-end pr-4 pt-1">
+      <a
+        href="./cyber-updates.html"
+        title="Live Cyber Updates"
+        aria-label="Open Live Cyber Updates"
+        class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-cyan-950/80 hover:bg-cyan-900/90 border border-cyan-400/50 text-cyan-300 hover:text-cyan-200 shadow-[0_0_15px_rgba(6,182,212,0.35)] transition"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+      </a>
     </div>
 
-    <!-- Unnumbered Navigation Bar -->
-    <nav class="bg-slate-950/85 border-t border-cyan-500/25">
-      <div class="max-w-7xl mx-auto px-3 py-2 flex flex-wrap items-center justify-center gap-2">
-        <button type="button" data-page="home" onclick="navigateTo('home')" id="nav-home" class="nav-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition border"></button>
-        <button type="button" data-page="tool" onclick="navigateTo('tool')" id="nav-tool" class="nav-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition border"></button>
-        <button type="button" data-page="updates" onclick="navigateTo('updates')" id="nav-updates" class="nav-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition border"></button>
-        <button type="button" data-page="about" onclick="navigateTo('about')" id="nav-about" class="nav-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition border"></button>
-        <button type="button" data-page="admin" onclick="navigateTo('admin')" id="nav-admin" class="nav-link hidden px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition border"></button>
+    <header class="space-y-2 text-center -mt-4">
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-cyan-950/80 border border-cyan-400/50 shadow-[0_0_25px_rgba(6,182,212,0.4)] mb-1 text-cyan-300">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 animate-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="12" cy="12" r="3"/><line x1="12" x2="12" y1="3" y2="6"/><line x1="12" x2="12" y1="18" y2="21"/><line x1="3" x2="6" y1="12" y2="12"/><line x1="18" x2="21" y1="12" y2="12"/>
+        </svg>
       </div>
-    </nav>
-  </header>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-widest uppercase font-mono bg-gradient-to-r from-teal-300 via-cyan-300 to-sky-400 bg-clip-text text-transparent drop-shadow-[0_0_30px_rgba(34,211,238,0.6)]">
+        CyberShield
+      </h1>
+      <p class="text-xs text-cyan-500/70 font-mono tracking-widest uppercase">
+        [ SYSTEM SECURE BY NINAD // VAULT PROTOCOL ]
+      </p>
+    </header>
 
-  <!-- Toast Notification -->
-  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm px-4 py-3 rounded-xl border text-xs sm:text-sm font-medium shadow-2xl backdrop-blur-xl"></div>
+    <section class="space-y-3 bg-slate-950/70 border border-cyan-500/30 p-4 rounded-xl shadow-inner">
+      <div class="flex justify-between items-center text-xs font-mono uppercase tracking-wider text-slate-300">
+        <label for="password-input" class="flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,1)] animate-ping"></span>
+          Input Passkey
+        </label>
+        <span id="strength-label" class="font-bold hidden"></span>
+      </div>
 
-  <!-- Main Content -->
-  <main class="relative z-10 max-w-5xl mx-auto px-4 pt-60 sm:pt-56 lg:pt-48 pb-16">
+      <div class="relative flex items-center">
+        <input
+          id="password-input"
+          type="password"
+          placeholder="Enter Original Password..."
+          class="w-full pl-4 pr-11 py-3 bg-slate-900/90 border border-slate-700/90 rounded-lg text-cyan-200 placeholder-slate-600 text-sm font-mono focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition shadow-inner tracking-wider"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button
+          id="toggle-pwd-btn"
+          type="button"
+          aria-label="Toggle Password Visibility"
+          class="absolute right-3 p-1 text-slate-400 hover:text-cyan-400 transition-colors focus:outline-none"
+        >
+          <svg id="eye-open" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <svg id="eye-closed" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>
+            <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/>
+            <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/>
+            <line x1="2" x2="22" y1="2" y2="22"/>
+          </svg>
+        </button>
+      </div>
 
-    <!-- PAGE 1: HOME / AWARENESS -->
-    <section id="page-home" class="page-section page-active space-y-6">
-      <div class="border border-cyan-400/35 bg-slate-900/85 backdrop-blur-2xl rounded-2xl p-6 sm:p-8 shadow-[0_0_50px_rgba(6,182,212,0.18)] space-y-6">
-        <div class="space-y-2">
-          <div id="home-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/90 border border-cyan-400/40 text-cyan-300 text-xs font-semibold"></div>
-          <h2 id="home-title" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight"></h2>
-          <p id="home-subtitle" class="text-slate-300 text-sm sm:text-base leading-relaxed"></p>
-        </div>
-
-        <!-- 4 Golden Rules -->
-        <div>
-          <h3 id="rules-heading" class="text-lg font-bold text-cyan-300 mb-3"></h3>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="p-4 rounded-xl bg-slate-950/75 border border-cyan-500/25">
-              <h4 id="rule1-title" class="text-cyan-300 font-bold text-sm mb-1"></h4>
-              <p id="rule1-desc" class="text-slate-300 text-sm leading-relaxed"></p>
-            </div>
-            <div class="p-4 rounded-xl bg-slate-950/75 border border-cyan-500/25">
-              <h4 id="rule2-title" class="text-cyan-300 font-bold text-sm mb-1"></h4>
-              <p id="rule2-desc" class="text-slate-300 text-sm leading-relaxed"></p>
-            </div>
-            <div class="p-4 rounded-xl bg-slate-950/75 border border-cyan-500/25">
-              <h4 id="rule3-title" class="text-cyan-300 font-bold text-sm mb-1"></h4>
-              <p id="rule3-desc" class="text-slate-300 text-sm leading-relaxed"></p>
-            </div>
-            <div class="p-4 rounded-xl bg-slate-950/75 border border-cyan-500/25">
-              <h4 id="rule4-title" class="text-cyan-300 font-bold text-sm mb-1"></h4>
-              <p id="rule4-desc" class="text-slate-300 text-sm leading-relaxed"></p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Golden Hour Steps -->
-        <div class="p-5 rounded-xl bg-rose-950/35 border border-rose-500/40 space-y-3">
-          <h3 id="golden-heading" class="text-lg font-bold text-rose-300"></h3>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <div class="p-3.5 rounded-lg bg-slate-950/80 border border-rose-500/25">
-              <div id="step1-title" class="text-rose-300 font-bold text-sm mb-1"></div>
-              <p id="step1-desc" class="text-slate-300 text-xs sm:text-sm leading-relaxed"></p>
-            </div>
-            <div class="p-3.5 rounded-lg bg-slate-950/80 border border-rose-500/25">
-              <div id="step2-title" class="text-rose-300 font-bold text-sm mb-1"></div>
-              <p id="step2-desc" class="text-slate-300 text-xs sm:text-sm leading-relaxed"></p>
-            </div>
-            <div class="p-3.5 rounded-lg bg-slate-950/80 border border-rose-500/25">
-              <div id="step3-title" class="text-rose-300 font-bold text-sm mb-1"></div>
-              <p id="step3-desc" class="text-slate-300 text-xs sm:text-sm leading-relaxed"></p>
-            </div>
-          </div>
-        </div>
-
-        <!-- 1930 Helpline Banner -->
-        <div class="p-5 rounded-xl bg-gradient-to-r from-[#0b7ec2]/90 to-cyan-700/90 border border-cyan-300/40 text-center space-y-1 shadow-[0_0_25px_rgba(11,126,194,0.3)]">
-          <div id="helpline-label" class="text-xs sm:text-sm font-semibold text-cyan-100"></div>
-          <div class="text-3xl sm:text-4xl font-extrabold font-mono text-yellow-300 tracking-widest">1930</div>
-          <div id="helpline-portal" class="text-xs sm:text-sm font-bold text-white"></div>
+      <div id="meter-container" class="space-y-1 pt-1 hidden">
+        <div class="w-full h-2 bg-slate-950 border border-slate-800 rounded-full overflow-hidden p-[1px]">
+          <div id="meter-bar" class="h-full rounded-full transition-all duration-300"></div>
         </div>
       </div>
     </section>
 
-    <!-- PAGE 2: DETERMINISTIC OFFLINE PASSWORD GENERATOR -->
-    <section id="page-tool" class="page-section page-hidden">
-      <div class="max-w-lg mx-auto border border-cyan-400/40 bg-slate-900/85 backdrop-blur-2xl rounded-2xl p-6 sm:p-7 shadow-[0_0_50px_rgba(6,182,212,0.2)] space-y-5">
-        <div class="text-center">
-          <h2 id="tool-title" class="text-xl sm:text-2xl font-extrabold text-cyan-300"></h2>
-          <p id="tool-subtitle" class="text-xs text-slate-400 mt-1"></p>
-        </div>
+    <section class="space-y-4">
+      <button
+        id="generate-btn"
+        type="button"
+        class="w-full py-3.5 px-4 bg-gradient-to-r from-teal-400 via-cyan-500 to-sky-500 hover:from-teal-300 hover:to-sky-400 text-slate-950 font-mono font-bold text-sm tracking-wider uppercase rounded-xl transition-all duration-200 shadow-[0_0_30px_rgba(6,182,212,0.45)] active:scale-[0.98] flex items-center justify-center gap-2"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 2l-2 2m-1-1l-3 3 1.5 1.5M19 5l-2.5 2.5m-1.5 1.5L9 14l-4 4 2 2 4-4 4.5-4.5"/>
+        </svg>
+        Generate Vault Passkey
+      </button>
 
-        <div class="space-y-4">
-          <div>
-            <label for="secretKey" id="lbl-secret" class="block text-sm text-slate-300 mb-1.5"></label>
-            <div class="relative flex items-center">
-              <input
-                type="password"
-                id="secretKey"
-                class="w-full pl-3.5 pr-12 py-2.5 rounded-lg border border-slate-600 bg-slate-950 text-slate-100 text-sm font-mono focus:outline-none focus:border-cyan-400"
-              />
-              <button
-                type="button"
-                id="toggleSecret"
-                onclick="toggleSecretVisibility()"
-                aria-label="Show or hide secret key"
-                class="absolute right-2 px-2 py-1 rounded text-base text-slate-400 hover:text-cyan-300 transition"
-              >
-                👁️
-              </button>
-            </div>
-          </div>
+      <p id="error-msg" class="text-xs font-mono text-rose-400 text-center hidden tracking-wider uppercase font-semibold"></p>
 
-          <div>
-            <label for="siteName" id="lbl-site" class="block text-sm text-slate-300 mb-1.5"></label>
-            <input
-              type="text"
-              id="siteName"
-              class="w-full px-3.5 py-2.5 rounded-lg border border-slate-600 bg-slate-950 text-slate-100 text-sm font-mono focus:outline-none focus:border-cyan-400"
-            />
-          </div>
-
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label for="month" id="lbl-month" class="block text-sm text-slate-300 mb-1.5"></label>
-              <select id="month" class="w-full px-3 py-2.5 rounded-lg border border-slate-600 bg-slate-950 text-slate-100 text-sm focus:outline-none focus:border-cyan-400"></select>
-            </div>
-            <div>
-              <label for="year" id="lbl-year" class="block text-sm text-slate-300 mb-1.5"></label>
-              <input
-                type="number"
-                id="year"
-                min="2000"
-                max="2100"
-                value="2026"
-                class="w-full px-3.5 py-2.5 rounded-lg border border-slate-600 bg-slate-950 text-slate-100 text-sm font-mono focus:outline-none focus:border-cyan-400"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label for="length" id="lbl-length" class="block text-sm text-slate-300 mb-1.5"></label>
-            <select id="length" class="w-full px-3 py-2.5 rounded-lg border border-slate-600 bg-slate-950 text-slate-100 text-sm focus:outline-none focus:border-cyan-400"></select>
-          </div>
-
-          <button
-            type="button"
-            id="btn-generate"
-            onclick="generateMonthlyPassword()"
-            class="w-full py-3 rounded-xl bg-gradient-to-r from-teal-400 via-cyan-500 to-sky-500 hover:from-teal-300 hover:to-sky-400 text-slate-950 font-bold text-sm tracking-wide shadow-[0_0_25px_rgba(6,182,212,0.4)] transition active:scale-[0.98]"
-          ></button>
-
-          <div id="outputBox" class="hidden p-4 rounded-xl bg-slate-950 border border-dashed border-cyan-400 space-y-3">
-            <div id="passwordResult" class="font-mono text-lg font-bold text-emerald-400 text-center break-all tracking-wider"></div>
-            <button
-              type="button"
-              id="copyBtn"
-              onclick="copyGeneratedPassword()"
-              class="w-full py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 text-xs font-semibold border border-cyan-500/30 transition"
-            ></button>
-          </div>
-
-          <p id="tool-note" class="text-xs text-slate-400 text-center leading-relaxed"></p>
-        </div>
+      <div id="generated-box" class="hidden items-center gap-2 p-2 bg-slate-950/95 border border-cyan-500/40 rounded-xl shadow-inner">
+        <input
+          id="generated-input"
+          type="text"
+          readonly
+          aria-label="Generated Secure Key"
+          class="w-full bg-transparent px-3 text-sm sm:text-base font-mono text-cyan-300 outline-none select-all"
+        />
+        <button
+          id="copy-btn"
+          type="button"
+          class="px-4 py-2 rounded-lg font-mono text-xs font-semibold uppercase tracking-wider transition-all duration-150 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 border border-cyan-500/40 whitespace-nowrap shadow-[0_0_12px_rgba(6,182,212,0.2)]"
+        >
+          Copy
+        </button>
       </div>
     </section>
+  </main>
 
-    <!-- PAGE 3: LIVE CYBER UPDATES -->
-    <section id="page-updates" class="page-section page-hidden">
-      <div class="border border-cyan-400/35 bg-slate-900/85 backdrop-blur-2xl rounded-2xl p-6 sm:p-8 shadow-[0_0_50px_rgba(6,182,212,0.18)] space-y-5">
-        <div>
-          <h2 id="updates-title" class="text-2xl font-extrabold text-cyan-300"></h2>
-          <p id="updates-subtitle" class="text-xs text-slate-400 mt-1"></p>
-        </div>
+  <script>
+    // Big Cyan Light Particle Engine with Glowing Aura
+    const canvas = document.getElementById('cyberCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
 
-        <div class="space-y-4">
-          <article class="p-4 rounded-xl bg-slate-950/75 border border-slate-800 border-l-4 border-l-rose-500 space-y-1.5">
-            <span id="u1-badge" class="inline-block text-[11px] font-bold px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40"></span>
-            <h3 id="u1-title" class="text-base font-bold text-white"></h3>
-            <p id="u1-desc" class="text-sm text-slate-300 leading-relaxed"></p>
-          </article>
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
 
-          <article class="p-4 rounded-xl bg-slate-950/75 border border-slate-800 border-l-4 border-l-amber-400 space-y-1.5">
-            <span id="u2-badge" class="inline-block text-[11px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40"></span>
-            <h3 id="u2-title" class="text-base font-bold text-white"></h3>
-            <p id="u2-desc" class="text-sm text-slate-300 leading-relaxed"></p>
-          </article>
+    class BigCyanParticle {
+      constructor() {
+        this.reset();
+      }
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        // Large particle core (radius 5px to 14px)
+        this.radius = Math.random() * 9 + 5;
+        // Multi-tier glow radius (up to 40px)
+        this.glowRadius = this.radius * (Math.random() * 2 + 2.5);
+        this.speedX = (Math.random() - 0.5) * 0.8;
+        this.speedY = (Math.random() - 0.5) * 0.8;
+        this.baseAlpha = Math.random() * 0.35 + 0.35;
+        this.pulseSpeed = Math.random() * 0.025 + 0.01;
+        this.pulseAngle = Math.random() * Math.PI * 2;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        this.pulseAngle += this.pulseSpeed;
 
-          <article class="p-4 rounded-xl bg-slate-950/75 border border-slate-800 border-l-4 border-l-cyan-400 space-y-1.5">
-            <span id="u3-badge" class="inline-block text-[11px] font-bold px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/40"></span>
-            <h3 id="u3-title" class="text-base font-bold text-white"></h3>
-            <p id="u3-desc" class="text-sm text-slate-300 leading-relaxed"></p>
-          </article>
-        </div>
-      </div>
-    </section>
+        if (this.x < -40 || this.x > canvas.width + 40 || this.y < -40 || this.y > canvas.height + 40) {
+          this.reset();
+        }
+      }
+      draw() {
+        const currentAlpha = this.baseAlpha + Math.sin(this.pulseAngle) * 0.15;
 
-    <!-- PAGE 4: ABOUT US -->
-    <section id="page-about" class="page-section page-hidden">
-      <div class="border border-cyan-400/35 bg-slate-900/85 backdrop-blur-2xl rounded-2xl p-6 sm:p-8 shadow-[0_0_50px_rgba(6,182,212,0.18)] space-y-6">
-        <div class="text-center space-y-2">
-          <div id="about-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/90 border border-cyan-400/40 text-cyan-300 text-xs font-semibold"></div>
-          <h2 id="about-title" class="text-2xl sm:text-3xl font-extrabold text-white"></h2>
-          <p id="about-mission" class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed"></p>
-        </div>
+        // Outer Soft Radiant Glow
+        const gradient = ctx.createRadialGradient(
+          this.x, this.y, 0,
+          this.x, this.y, this.glowRadius
+        );
+        gradient.addColorStop(0, `rgba(34, 211, 238, ${currentAlpha * 0.9})`);
+        gradient.addColorStop(0.3, `rgba(6, 182, 212, ${currentAlpha * 0.45})`);
+        gradient.addColorStop(0.7, `rgba(14, 116, 144, ${currentAlpha * 0.15})`);
+        gradient.addColorStop(1, 'rgba(6, 182, 212, 0)');
 
-        <!-- Founder & Director Card -->
-        <div class="p-5 rounded-xl bg-slate-950/80 border border-cyan-500/30 flex flex-col sm:flex-row items-center gap-5
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.glowRadius, 0, Math.PI * 2);
+        ctx.fillStyle = gradient;
+        ctx.fill();
+
+        // Solid Intense Core
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius * 0.55, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(165, 243, 252, ${Math.min(1, currentAlpha * 1.3)})`;
+        ctx.shadowBlur = 20;
+        ctx.shadowColor = '#22d3ee';
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    // Spawn 28 prominent big cyan particles
+    for (let i = 0; i < 28; i++) {
+      particles.push(new BigCyanParticle());
+    }
+
+    function render() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(render);
+    }
+    render();
+
+    // DOM Elements
+    const passwordInput = document.getElementById('password-input');
+    const togglePwdBtn = document.getElementById('toggle-pwd-btn');
+    const eyeOpen = document.getElementById('eye-open');
+    const eyeClosed = document.getElementById('eye-closed');
+    const strengthLabel = document.getElementById('strength-label');
+    const meterContainer = document.getElementById('meter-container');
+    const meterBar = document.getElementById('meter-bar');
+    const generateBtn = document.getElementById('generate-btn');
+    const generatedBox = document.getElementById('generated-box');
+    const generatedInput = document.getElementById('generated-input');
+    const copyBtn = document.getElementById('copy-btn');
+    const errorMsg = document.getElementById('error-msg');
+
+    // Toggle Masking / Unmasking Password
+    togglePwdBtn.addEventListener('click', () => {
+      const isPassword = passwordInput.type === 'password';
+      passwordInput.type = isPassword ? 'text' : 'password';
+      
+      if (isPassword) {
+        eyeOpen.classList.remove('hidden');
+        eyeClosed.classList.add('hidden');
+      } else {
+        eyeOpen.classList.add('hidden');
+        eyeClosed.classList.remove('hidden');
+      }
+    });
+
+    // Real-Time Strength Meter
+    passwordInput.addEventListener('input', (e) => {
+      errorMsg.classList.add('hidden');
+      const pwd = e.target.value;
+      if (!pwd) {
+        strengthLabel.classList.add('hidden');
+        meterContainer.classList.add('hidden');
+        return;
+      }
+
+      const length = pwd.length;
+      const hasLetters = /[a-zA-Z]/.test(pwd);
+      const hasNumbers = /[0-9]/.test(pwd);
+      const hasSymbols = /[^a-zA-Z0-9]/.test(pwd);
+
+      let level = 'Weak';
+      let colorClass = 'text-rose-400';
+      let barClass = 'w-1/3 bg-rose-500 shadow-[0_0_15px_rgba(244,63,94,0.8)]';
+
+      if (length > 12 && hasLetters && hasNumbers && hasSymbols) {
+        level = 'Strong';
+        colorClass = 'text-emerald-400';
+        barClass = 'w-full bg-emerald-400 shadow-[0_0_20px_rgba(52,211,153,0.9)]';
+      } else if (hasLetters && hasNumbers && length >= 8) {
+        level = 'Medium';
+        colorClass = 'text-amber-400';
+        barClass = 'w-2/3 bg-amber-400 shadow-[0_0_15px_rgba(251,191,36,0.8)]';
+      }
+
+      strengthLabel.textContent = `[ ${level} ]`;
+      strengthLabel.className = `font-mono text-xs ${colorClass}`;
+      strengthLabel.classList.remove('hidden');
+
+      meterBar.className = `h-full rounded-full transition-all duration-300 ${barClass}`;
+      meterContainer.classList.remove('hidden');
+    });
+
+    // Deterministic Vault Passkey Derivation
+    async function deriveVaultPasskey(rawPassword) {
+      const VAULT_SALT = "CyberShield-Secret-Vault-Salt-Key-2026";
+      const encoder = new TextEncoder();
+      const data = encoder.encode(rawPassword + VAULT_SALT);
+      
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      
+      const charPool = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=';
+      let derivedString = '';
+      
+      for (let i = 0; i < 22; i++) {
+        const byte = hashArray[i % hashArray.length];
+        const offset = hashArray[(i + 5) % hashArray.length];
+        derivedString += charPool[(byte + offset + i) % charPool.length];
+      }
+      
+      return `SEC_${derivedString}`;
+    }
+
+    // Button Click: Derives passkey without mutating input
+    generateBtn.addEventListener('click', async () => {
+      const rawPassword = passwordInput.value;
+
+      if (!rawPassword.trim()) {
+        errorMsg.textContent = "! Enter Original Password";
+        errorMsg.classList.remove('hidden');
+        generatedBox.classList.add('hidden');
+        return;
+      }
+
+      errorMsg.classList.add('hidden');
+
+      const vaultPasskey = await deriveVaultPasskey(rawPassword);
+      generatedInput.value = vaultPasskey;
+
+      generatedBox.classList.remove('hidden');
+      generatedBox.classList.add('flex');
+    });
+
+    // Copy Action
+    copyBtn.addEventListener('click', async () => {
+      if (!generatedInput.value) return;
+      await navigator.clipboard.writeText(generatedInput.value);
+      copyBtn.textContent = 'Secured!';
+      copyBtn.className = 'px-4 py-2 rounded-lg font-mono text-xs font-semibold uppercase tracking-wider transition-all duration-150 bg-emerald-500/20 text-emerald-300 border border-emerald-500/50 shadow-[0_0_15px_rgba(52,211,153,0.4)]';
+      setTimeout(() => {
+        copyBtn.textContent = 'Copy';
+        copyBtn.className = 'px-4 py-2 rounded-lg font-mono text-xs font-semibold uppercase tracking-wider transition-all duration-150 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 border border-cyan-500/40 shadow-[0_0_12px_rgba(6,182,212,0.2)]';
+      }, 2000);
+    });
+  </script>
+</body>
+</html>
