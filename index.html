@@ -321,4 +321,1023 @@
             <button
               type="button"
               id="copyBtn"
-              onclick="copyGenerate
+              onclick="copyGeneratedPassword()"
+              class="w-full py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 text-xs font-semibold border border-cyan-500/30 transition"
+            >
+              कॉपी करा
+            </button>
+          </div>
+
+          <p id="tool-note" class="text-xs text-slate-400 text-center leading-relaxed">
+            हा कोड कोणताही डेटा सेव्ह करत नाही किंवा इंटरनेटवर पाठवत नाही. दरवेळी तोच Secret Key + Month + Year दिल्यावर तोच पासवर्ड तयार होतो.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: CYBER UPDATES -->
+    <section id="page-updates" class="page-section page-hidden">
+      <div class="border border-cyan-400/35 bg-slate-900/85 backdrop-blur-2xl rounded-2xl p-6 sm:p-8 shadow-[0_0_50px_rgba(6,182,212,0.18)] space-y-5">
+        <div>
+          <h2 id="updates-title" class="text-2xl font-extrabold text-cyan-300">ताज्या सायबर घडामोडी आणि अलर्ट्स</h2>
+          <p id="updates-subtitle" class="text-xs text-slate-400 mt-1">सक्रिय ऑनलाइन फसवणूक प्रकारांपासून सावध राहण्यासाठी महत्त्वाची माहिती.</p>
+        </div>
+
+        <div class="space-y-4">
+          <article class="p-4 rounded-xl bg-slate-950/75 border border-slate-800 border-l-4 border-l-rose-500 space-y-1.5">
+            <span id="u1-badge" class="inline-block text-[11px] font-bold px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40">अतिदक्षता अलर्ट</span>
+            <h3 id="u1-title" class="text-base font-bold text-white">बनावट KYC आणि WhatsApp .apk फाइल सापळा</h3>
+            <p id="u1-desc" class="text-sm text-slate-300 leading-relaxed">वीज बिल किंवा बँक KYC अपडेटच्या नावाखाली येणाऱ्या .apk फाइल्स फोनचा ताबा घेतात. अशा फाइल्स कधीही इंस्टॉल करू नका.</p>
+          </article>
+
+          <article class="p-4 rounded-xl bg-slate-950/75 border border-slate-800 border-l-4 border-l-amber-400 space-y-1.5">
+            <span id="u2-badge" class="inline-block text-[11px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">OTP सुरक्षा</span>
+            <h3 id="u2-title" class="text-base font-bold text-white">कॉल फॉरवर्डिंग आणि OTP बायपास फसवणूक</h3>
+            <p id="u2-desc" class="text-sm text-slate-300 leading-relaxed">कूरियर किंवा सिम अपग्रेडच्या नावाखाली *401* सारखे कोड डायल करण्यास सांगितले जाते. कोणताही अनोळखी कोड डायल करू नका.</p>
+          </article>
+
+          <article class="p-4 rounded-xl bg-slate-950/75 border border-slate-800 border-l-4 border-l-cyan-400 space-y-1.5">
+            <span id="u3-badge" class="inline-block text-[11px] font-bold px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">बँकिंग अपडेट</span>
+            <h3 id="u3-title" class="text-base font-bold text-white">RBI सूचना व टू-फॅक्टर ऑथेंटिकेशन (2FA)</h3>
+            <p id="u3-desc" class="text-sm text-slate-300 leading-relaxed">नेट बँकिंग, ईमेल व सोशल मीडिया खात्यांसाठी मजबूत पासवर्ड आणि 2FA (अॅप/हार्डवेअर की) नेहमी सुरू ठेवा.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: ABOUT US -->
+    <section id="page-about" class="page-section page-hidden">
+      <div class="border border-cyan-400/35 bg-slate-900/85 backdrop-blur-2xl rounded-2xl p-6 sm:p-8 shadow-[0_0_50px_rgba(6,182,212,0.18)] space-y-6">
+        <div class="text-center space-y-2">
+          <div id="about-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/90 border border-cyan-400/40 text-cyan-300 text-xs font-semibold">
+            C | MATRIX सायबर सुरक्षा उपक्रम
+          </div>
+          <h2 id="about-title" class="text-2xl sm:text-3xl font-extrabold text-white">आमच्याबद्दल (About Us)</h2>
+          <p id="about-mission" class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+            ग्रामीण, शहरी आणि ज्येष्ठ नागरिकांना सायबर फसवणुकीपासून सुरक्षित ठेवण्यासाठी सोपी, स्थानिक भाषेतील माहिती आणि सुरक्षित ऑफलाइन टूल्स उपलब्ध करून देणे हे आमचे ध्येय आहे.
+          </p>
+        </div>
+
+        <!-- Founder Card with Custom Glowing Cyber Security Shield SVG -->
+        <div class="p-5 rounded-xl bg-slate-950/80 border border-cyan-500/30 flex flex-col sm:flex-row items-center gap-5">
+          <div class="w-20 h-20 shrink-0 rounded-2xl bg-slate-950 border border-cyan-400/60 flex items-center justify-center shadow-[0_0_25px_rgba(34,211,238,0.35),inset_0_0_16px_rgba(6,182,212,0.2)] relative overflow-hidden">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="w-14 h-14 drop-shadow-[0_0_10px_rgba(34,211,238,0.65)]" role="img" aria-label="Cyber Security Shield Logo">
+              <defs>
+                <linearGradient id="cyberShieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#22d3ee" />
+                  <stop offset="100%" stop-color="#14b8a6" />
+                </linearGradient>
+                <linearGradient id="cyberShieldFill" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#083344" stop-opacity="0.95" />
+                  <stop offset="100%" stop-color="#020617" stop-opacity="0.95" />
+                </linearGradient>
+              </defs>
+              <path d="M32 4 L54 12 V30 C54 44.5 44.5 54.8 32 60 C19.5 54.8 10 44.5 10 30 V12 Z" fill="url(#cyberShieldFill)" stroke="url(#cyberShieldGrad)" stroke-width="2.5" stroke-linejoin="round" />
+              <path d="M32 10 L48 16 V29.5 C48 40.2 41 48.3 32 52.8 C23 48.3 16 40.2 16 29.5 V16 Z" fill="none" stroke="#22d3ee" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="3 2" />
+              <path d="M16 24 H21 M43 24 H48 M21 40 H25 M39 40 H43" stroke="#22d3ee" stroke-opacity="0.7" stroke-width="1.2" stroke-linecap="round" />
+              <circle cx="21" cy="24" r="1.5" fill="#67e8f9" />
+              <circle cx="43" cy="24" r="1.5" fill="#67e8f9" />
+              <circle cx="21" cy="40" r="1.5" fill="#2dd4bf" />
+              <circle cx="43" cy="40" r="1.5" fill="#2dd4bf" />
+              <path d="M26 29 V24.5 C26 21.2 28.7 18.5 32 18.5 C35.3 18.5 38 21.2 38 24.5 V29" fill="none" stroke="url(#cyberShieldGrad)" stroke-width="2.4" stroke-linecap="round" />
+              <rect x="23" y="29" width="18" height="14" rx="3" fill="#0f172a" stroke="url(#cyberShieldGrad)" stroke-width="2.2" />
+              <circle cx="32" cy="35" r="2.2" fill="#22d3ee" />
+              <path d="M32 37.2 V40" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="text-center sm:text-left space-y-1">
+            <h3 id="founder-name" class="text-xl font-bold text-cyan-300">निनाद पवार (Ninad Pawar)</h3>
+            <p id="founder-role" class="text-xs font-mono uppercase tracking-wider text-amber-300">संस्थापक व संचालक — C | MATRIX</p>
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 pt-1 pb-1">
+              <span id="founder-credentials" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 shadow-[0_0_12px_rgba(52,211,153,0.2)]">
+                Certified Cyber Security, SOC, Digital Forensic Specialist
+              </span>
+            </div>
+            <p id="founder-bio" class="text-sm text-slate-300 leading-relaxed">
+              सायबर सुरक्षा जनजागृती, पासवर्ड हायजीन आणि सुरक्षित डिजिटल सवयी सर्वसामान्यांपर्यंत पोहोचवण्यासाठी समर्पित.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3 Offering Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-xl bg-slate-950/75 border border-cyan-500/25 space-y-1.5">
+            <h4 id="offer1-title" class="text-cyan-300 font-bold text-sm">सायबर जनजागृती</h4>
+            <p id="offer1-desc" class="text-slate-300 text-xs sm:text-sm leading-relaxed">मराठी, इंग्रजी व हिंदी भाषेत सोप्या सायबर सुरक्षा सूचना आणि गोल्डन अवर मार्गदर्शन.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-950/75 border border-cyan-500/25 space-y-1.5">
+            <h4 id="offer2-title" class="text-cyan-300 font-bold text-sm">ऑफलाइन पासवर्ड टूल</h4>
+            <p id="offer2-desc" class="text-slate-300 text-xs sm:text-sm leading-relaxed">ब्राउझरमध्येच SHA-256 वापरून सुरक्षित मासिक पासवर्ड तयार करण्याची सुविधा.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-950/75 border border-cyan-500/25 space-y-1.5">
+            <h4 id="offer3-title" class="text-cyan-300 font-bold text-sm">ताजे सायबर अलर्ट्स</h4>
+            <p id="offer3-desc" class="text-slate-300 text-xs sm:text-sm leading-relaxed">बनावट KYC, APK आणि OTP फसवणुकीबाबत नियमित माहिती व बचाव उपाय.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: ADMIN / PROFILE CONSOLE (STRICTLY HIDDEN UNLESS ADMIN LOGGED IN) -->
+    <section id="page-admin" class="page-section page-hidden">
+      <div class="border border-cyan-400/35 bg-slate-900/85 backdrop-blur-2xl rounded-2xl p-6 sm:p-8 shadow-[0_0_50px_rgba(6,182,212,0.18)] space-y-4">
+        <h2 id="admin-title" class="text-2xl font-extrabold text-cyan-300">अॅडमिन / प्रोफाइल कन्सोल</h2>
+        <div id="profile-panel-content" class="space-y-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fixed English-Only Footer -->
+  <footer class="relative z-10 border-t border-cyan-500/30 bg-slate-950/90 backdrop-blur-xl mt-6">
+    <div class="max-w-7xl mx-auto px-4 py-4 text-center">
+      <p class="text-xs text-slate-400">
+        © 2026 CYBER MATRIX — C | MATRIX — Ninad Pawar. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Auth Modal (#authModal) — NO ADMIN CREDENTIALS HINT -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+    <div class="w-full max-w-md rounded-2xl border border-cyan-400/50 bg-slate-900 shadow-[0_0_60px_rgba(6,182,212,0.28)] overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 bg-[#082638] border-b border-cyan-500/30">
+        <h3 id="auth-modal-title" class="text-lg font-bold text-cyan-300">लॉगिन</h3>
+        <button type="button" onclick="closeAuthModal()" aria-label="Close" class="text-slate-400 hover:text-white text-xl leading-none px-1">&times;</button>
+      </div>
+
+      <div class="grid grid-cols-2 bg-slate-950 border-b border-slate-800">
+        <button type="button" id="tab-login" onclick="switchAuthTab('login')" class="py-2.5 text-xs font-bold border-b-2 border-cyan-400 text-cyan-300">लॉगिन</button>
+        <button type="button" id="tab-register" onclick="switchAuthTab('register')" class="py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-400 hover:text-slate-200">नोंदणी</button>
+      </div>
+
+      <div class="p-5">
+        <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+          <div>
+            <label for="login-email" id="lbl-login-email" class="block text-xs text-slate-300 mb-1">ईमेल</label>
+            <input type="email" id="login-email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-950 border border-slate-600 text-slate-100 text-sm focus:outline-none focus:border-cyan-400" />
+          </div>
+          <div>
+            <label for="login-password" id="lbl-login-password" class="block text-xs text-slate-300 mb-1">पासवर्ड</label>
+            <input type="password" id="login-password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-950 border border-slate-600 text-slate-100 text-sm focus:outline-none focus:border-cyan-400" />
+          </div>
+          <p id="login-error" class="hidden text-xs text-rose-400"></p>
+          <button type="submit" id="btn-submit-login" class="w-full py-2.5 rounded-lg bg-gradient-to-r from-teal-400 via-cyan-500 to-sky-500 hover:from-teal-300 hover:to-sky-400 text-slate-950 font-bold text-sm transition">साइन इन करा</button>
+        </form>
+
+        <form id="register-form" onsubmit="handleRegister(event)" class="hidden space-y-4">
+          <div>
+            <label for="reg-name" id="lbl-reg-name" class="block text-xs text-slate-300 mb-1">पूर्ण नाव</label>
+            <input type="text" id="reg-name" required class="w-full px-3.5 py-2.5 rounded-lg bg-slate-950 border border-slate-600 text-slate-100 text-sm focus:outline-none focus:border-cyan-400" />
+          </div>
+          <div>
+            <label for="reg-email" id="lbl-reg-email" class="block text-xs text-slate-300 mb-1">ईमेल</label>
+            <input type="email" id="reg-email" required placeholder="name@example.com" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-950 border border-slate-600 text-slate-100 text-sm focus:outline-none focus:border-cyan-400" />
+          </div>
+          <div>
+            <label for="reg-password" id="lbl-reg-password" class="block text-xs text-slate-300 mb-1">पासवर्ड</label>
+            <input type="password" id="reg-password" required minlength="4" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-950 border border-slate-600 text-slate-100 text-sm focus:outline-none focus:border-cyan-400" />
+          </div>
+          <div>
+            <label for="reg-role" id="lbl-reg-role" class="block text-xs text-slate-300 mb-1">खात्याचा प्रकार</label>
+            <select id="reg-role" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-950 border border-slate-600 text-slate-100 text-sm focus:outline-none focus:border-cyan-400">
+              <option value="user">वापरकर्ता (User)</option>
+              <option value="admin">अॅडमिन (Admin)</option>
+            </select>
+          </div>
+          <p id="reg-error" class="hidden text-xs text-rose-400"></p>
+          <button type="submit" id="btn-submit-register" class="w-full py-2.5 rounded-lg bg-gradient-to-r from-teal-400 via-cyan-500 to-sky-500 hover:from-teal-300 hover:to-sky-400 text-slate-950 font-bold text-sm transition">खाते तयार करा</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const USERS_KEY = 'cmatrix_users_v4';
+    const SESSION_KEY = 'cmatrix_session_v4';
+    const LANG_KEY = 'cmatrix_lang_v4';
+
+    let currentLang = 'mr';
+    let currentAuthTab = 'login';
+    let toastTimer = null;
+
+    const TRANSLATIONS = {
+      mr: {
+        locale: 'mr-IN',
+        login: 'लॉगिन',
+        register: 'नोंदणी',
+        logout: 'लॉगआउट',
+        navHome: 'मुख्य / जनजागृती',
+        navTool: 'पासवर्ड टूल',
+        navUpdates: 'सायबर अपडेट्स',
+        navAbout: 'आमच्याबद्दल',
+        navAdmin: 'अॅडमिन / प्रोफाइल',
+        homeBadge: '🛡️ ग्रामीण व ज्येष्ठ नागरिक सायबर सुरक्षा मोहीम',
+        homeTitle: 'सायबर फसवणुकीपासून सावध राहा!',
+        homeSubtitle: 'CYBER MATRIX — निनाद पवार यांच्या वतीने सर्व नागरिकांसाठी सोपे, सुरक्षित आणि ऑफलाइन-समर्थित सायबर जनजागृती व्यासपीठ.',
+        rulesHeading: '४ सुवर्ण नियम (घरातील प्रत्येकाने लक्षात ठेवा)',
+        rule1Title: '१. पैसे येण्यासाठी PIN लागत नाही',
+        rule1Desc: 'कॅशबॅक, पेन्शन किंवा बक्षीस मिळवण्यासाठी कधीही UPI PIN टाकू नका किंवा QR कोड स्कॅन करू नका.',
+        rule2Title: '२. अज्ञात लिंक व APK उघडू नका',
+        rule2Desc: 'WhatsApp वर आलेली कोणतीही .apk फाइल किंवा "बँक KYC अपडेट" लिंकवर क्लिक करू नका.',
+        rule3Title: '३. कॉलवर स्क्रीन शेअरिंग बंद ठेवा',
+        rule3Desc: 'पोलिस, अधिकारी किंवा बँक कर्मचारी सांगून कोणीही AnyDesk सुरू करण्यास सांगत नाही.',
+        rule4Title: '४. निर्णय घेण्यापूर्वी विचारा',
+        rule4Desc: 'कोणत्याही मोठ्या व्यवहार, OTP किंवा लिंकबाबत आधी कुटुंबातील विश्वासू व्यक्तीला विचारा.',
+        goldenHeading: 'गोल्डन अवर: फसवणूक झाल्यास लगेच काय करावे?',
+        step1Title: 'पायरी १: १९३० वर कॉल करा',
+        step1Desc: 'तातडीने राष्ट्रीय सायबर क्राइम हेल्पलाइन 1930 वर कॉल करून तक्रार नोंदवा.',
+        step2Title: 'पायरी २: बँक कार्ड व UPI ब्लॉक करा',
+        step2Desc: 'संबंधित बँकेच्या अधिकृत हेल्पलाइनवर कॉल करून खाते तात्पुरते फ्रीज करा.',
+        step3Title: 'पायरी ३: पुरावे जतन करा',
+        step3Desc: 'ट्रान्झॅक्शन आयडी, मेसेज व कॉल रेकॉर्डचे स्क्रीनशॉट्स जतन ठेवा.',
+        helplineLabel: 'राष्ट्रीय सायबर क्राइम हेल्पलाइन (२४ तास मोफत)',
+        helplinePortal: 'ऑनलाइन तक्रार: cybercrime.gov.in',
+        toolTitle: 'मासिक पासवर्ड जनरेटर',
+        toolSubtitle: '१००% ऑफलाइन • SHA-256 एन्क्रिप्शन • लक्षात ठेवण्याची गरज नाही',
+        lblSecret: 'तुमचा गुप्त शब्द / फॉर्म्युला (Secret Key)',
+        phSecret: 'उदा. MySecret@Key',
+        lblSite: 'अकाउंट / वेबसाईट नाव (ऐच्छिक)',
+        phSite: 'उदा. Gmail, Bank, Server',
+        lblMonth: 'महिना (Month)',
+        lblYear: 'वर्ष (Year)',
+        lblLength: 'पासवर्डची लांबी (Length)',
+        months: ['जानेवारी','फेब्रुवारी','मार्च','एप्रिल','मे','जून','जुलै','ऑगस्ट','सप्टेंबर','ऑक्टोबर','नोव्हेंबर','डिसेंबर'],
+        lenOptions: [['12','12 अक्षरे'],['16','16 अक्षरे (शिफारस केलेले)'],['20','20 अक्षरे']],
+        btnGenerate: 'पासवर्ड तयार करा',
+        btnCopy: 'कॉपी करा',
+        btnCopied: 'कॉपी झाले!',
+        toolNote: 'हा कोड कोणताही डेटा सेव्ह करत नाही किंवा इंटरनेटवर पाठवत नाही. दरवेळी तोच Secret Key + Month + Year दिल्यावर तोच पासवर्ड तयार होतो.',
+        updatesTitle: 'ताज्या सायबर घडामोडी आणि अलर्ट्स',
+        updatesSubtitle: 'सक्रिय ऑनलाइन फसवणूक प्रकारांपासून सावध राहण्यासाठी महत्त्वाची माहिती.',
+        u1Badge: 'अतिदक्षता अलर्ट',
+        u1Title: 'बनावट KYC आणि WhatsApp .apk फाइल सापळा',
+        u1Desc: 'वीज बिल किंवा बँक KYC अपडेटच्या नावाखाली येणाऱ्या .apk फाइल्स फोनचा ताबा घेतात. अशा फाइल्स कधीही इंस्टॉल करू नका.',
+        u2Badge: 'OTP सुरक्षा',
+        u2Title: 'कॉल फॉरवर्डिंग आणि OTP बायपास फसवणूक',
+        u2Desc: 'कूरियर किंवा सिम अपग्रेडच्या नावाखाली *401* सारखे कोड डायल करण्यास सांगितले जाते. कोणताही अनोळखी कोड डायल करू नका.',
+        u3Badge: 'बँकिंग अपडेट',
+        u3Title: 'RBI सूचना व टू-फॅक्टर ऑथेंटिकेशन (2FA)',
+        u3Desc: 'नेट बँकिंग, ईमेल व सोशल मीडिया खात्यांसाठी मजबूत पासवर्ड आणि 2FA (अॅप/हार्डवेअर की) नेहमी सुरू ठेवा.',
+        aboutBadge: 'C | MATRIX सायबर सुरक्षा उपक्रम',
+        aboutTitle: 'आमच्याबद्दल (About Us)',
+        aboutMission: 'ग्रामीण, शहरी आणि ज्येष्ठ नागरिकांना सायबर फसवणुकीपासून सुरक्षित ठेवण्यासाठी सोपी, स्थानिक भाषेतील माहिती आणि सुरक्षित ऑफलाइन टूल्स उपलब्ध करून देणे हे आमचे ध्येय आहे.',
+        founderName: 'निनाद पवार (Ninad Pawar)',
+        founderRole: 'संस्थापक व संचालक — C | MATRIX',
+        founderCredentials: 'Certified Cyber Security, SOC, Digital Forensic Specialist',
+        founderBio: 'सायबर सुरक्षा जनजागृती, पासवर्ड हायजीन आणि सुरक्षित डिजिटल सवयी सर्वसामान्यांपर्यंत पोहोचवण्यासाठी समर्पित.',
+        offer1Title: 'सायबर जनजागृती',
+        offer1Desc: 'मराठी, इंग्रजी व हिंदी भाषेत सोप्या सायबर सुरक्षा सूचना आणि गोल्डन अवर मार्गदर्शन.',
+        offer2Title: 'ऑफलाइन पासवर्ड टूल',
+        offer2Desc: 'ब्राउझरमध्येच SHA-256 वापरून सुरक्षित मासिक पासवर्ड तयार करण्याची सुविधा.',
+        offer3Title: 'ताजे सायबर अलर्ट्स',
+        offer3Desc: 'बनावट KYC, APK आणि OTP फसवणुकीबाबत नियमित माहिती व बचाव उपाय.',
+        adminTitle: 'अॅडमिन / प्रोफाइल कन्सोल',
+        notLoggedIn: 'कृपया अॅडमिन पॅनेल पाहण्यासाठी लॉगिन करा.',
+        loggedAccount: 'लॉगिन केलेले खाते',
+        adminDirTitle: 'नोंदणीकृत वापरकर्ते',
+        colName: 'नाव',
+        colEmail: 'ईमेल',
+        colRole: 'भूमिका',
+        lblEmail: 'ईमेल',
+        lblPassword: 'पासवर्ड',
+        lblFullName: 'पूर्ण नाव',
+        lblRole: 'खात्याचा प्रकार',
+        roleUser: 'वापरकर्ता (User)',
+        roleAdmin: 'अॅडमिन (Admin)',
+        btnSignIn: 'साइन इन करा',
+        btnCreateAccount: 'खाते तयार करा',
+        errInvalidCreds: 'चुकीचा ईमेल किंवा पासवर्ड.',
+        errEmailExists: 'हा ईमेल आधीच नोंदणीकृत आहे.',
+        toastLoggedIn: 'लॉगिन यशस्वी:',
+        toastRegistered: 'नोंदणी यशस्वी:',
+        toastLoggedOut: 'तुम्ही यशस्वीरित्या लॉगआउट झाला आहात.',
+        toastNeedSecret: 'कृपया तुमचा गुप्त शब्द (Secret Key) टाका!',
+        toastGenerated: 'सुरक्षित पासवर्ड तयार झाला!',
+        toastCopied: 'पासवर्ड कॉपी झाला!'
+      },
+      en: {
+        locale: 'en-IN',
+        login: 'Login',
+        register: 'Register',
+        logout: 'Logout',
+        navHome: 'Home / Awareness',
+        navTool: 'Password Tool',
+        navUpdates: 'Cyber Updates',
+        navAbout: 'About Us',
+        navAdmin: 'Admin / Profile',
+        homeBadge: '🛡️ Rural & Senior Citizen Cyber Safety Initiative',
+        homeTitle: 'Stay Safe from Cyber Fraud!',
+        homeSubtitle: 'CYBER MATRIX — A simple, secure, and offline-capable cyber awareness platform by Ninad Pawar for everyone.',
+        rulesHeading: '4 Golden Rules (Every Family Must Know)',
+        rule1Title: '1. No PIN Needed to Receive Money',
+        rule1Desc: 'Never enter your UPI PIN or scan a QR code to receive cashback, pension, or prize money.',
+        rule2Title: '2. Avoid Unknown Links & APKs',
+        rule2Desc: 'Never click on unknown .apk files or "Bank KYC Update" links received on WhatsApp.',
+        rule3Title: '3. Turn Off Screen Sharing on Calls',
+        rule3Desc: 'Genuine bank staff or police will never ask you to install AnyDesk or share your screen.',
+        rule4Title: '4. Think Before Acting',
+        rule4Desc: 'Always consult a trusted family member before sharing OTPs or making urgent transfers.',
+        goldenHeading: 'Golden Hour: What to Do Immediately After Fraud?',
+        step1Title: 'Step 1: Call 1930',
+        step1Desc: 'Report the incident immediately on the National Cyber Crime Helpline 1930.',
+        step2Title: 'Step 2: Freeze Bank Card & UPI',
+        step2Desc: 'Contact your bank official helpline right away to temporarily block your account.',
+        step3Title: 'Step 3: Preserve Evidence',
+        step3Desc: 'Save screenshots of transaction IDs, SMS alerts, and call logs.',
+        helplineLabel: 'National Cyber Crime Helpline (24x7 Toll-Free)',
+        helplinePortal: 'Online Complaint: cybercrime.gov.in',
+        toolTitle: 'Monthly Password Generator',
+        toolSubtitle: '100% Offline • SHA-256 Encryption • No Need to Memorize',
+        lblSecret: 'Your Secret Key / Formula',
+        phSecret: 'e.g. MySecret@Key',
+        lblSite: 'Account / Website Name (Optional)',
+        phSite: 'e.g. Gmail, Bank, Server',
+        lblMonth: 'Month',
+        lblYear: 'Year',
+        lblLength: 'Password Length',
+        months: ['January','February','March','April','May','June','July','August','September','October','November','December'],
+        lenOptions: [['12','12 Characters'],['16','16 Characters (Recommended)'],['20','20 Characters']],
+        btnGenerate: 'Generate Password',
+        btnCopy: 'Copy',
+        btnCopied: 'Copied!',
+        toolNote: 'This tool never stores or sends your data online. The same Secret Key + Month + Year always produces the exact same password.',
+        updatesTitle: 'Live Cyber Updates & Alerts',
+        updatesSubtitle: 'Key advisories to stay protected against active online scams.',
+        u1Badge: 'High Alert',
+        u1Title: 'Fake KYC & WhatsApp .apk File Lures',
+        u1Desc: 'Malicious .apk files disguised as electricity bill or bank KYC updates can hijack your phone. Never install them.',
+        u2Badge: 'OTP Safety',
+        u2Title: 'Call Forwarding & OTP Bypass Awareness',
+        u2Desc: 'Scammers posing as courier staff trick users into dialing codes like *401*. Never dial unknown USSD codes.',
+        u3Badge: 'Banking Advisory',
+        u3Title: 'RBI Circulars & Two-Factor Auth (2FA)',
+        u3Desc: 'Always keep strong passwords and app-based 2FA enabled on net banking, email, and social accounts.',
+        aboutBadge: 'C | MATRIX Cyber Safety Initiative',
+        aboutTitle: 'About Us',
+        aboutMission: 'Our mission is to empower citizens—especially rural families and senior citizens—with clear, multilingual cyber safety guidance and offline-first security utilities.',
+        founderName: 'Ninad Pawar',
+        founderRole: 'Founder & Director — C | MATRIX',
+        founderCredentials: 'Certified Cyber Security, SOC, Digital Forensic Specialist',
+        founderBio: 'Dedicated to spreading cyber hygiene, password security, and safe digital habits across communities.',
+        offer1Title: 'Cyber Awareness',
+        offer1Desc: 'Easy-to-understand safety rules and Golden Hour guidance in Marathi, English, and Hindi.',
+        offer2Title: 'Offline Password Tool',
+        offer2Desc: 'Deterministic SHA-256 monthly password generator running entirely inside your browser.',
+        offer3Title: 'Live Cyber Alerts',
+        offer3Desc: 'Timely updates on fake KYC, malicious APKs, and OTP bypass scams.',
+        adminTitle: 'Admin / Profile Console',
+        notLoggedIn: 'Please login as Admin to view this console.',
+        loggedAccount: 'Logged-in Account',
+        adminDirTitle: 'Registered Users',
+        colName: 'Name',
+        colEmail: 'Email',
+        colRole: 'Role',
+        lblEmail: 'Email',
+        lblPassword: 'Password',
+        lblFullName: 'Full Name',
+        lblRole: 'Account Role',
+        roleUser: 'User',
+        roleAdmin: 'Admin',
+        btnSignIn: 'Sign In',
+        btnCreateAccount: 'Create Account',
+        errInvalidCreds: 'Invalid email or password.',
+        errEmailExists: 'An account with this email already exists.',
+        toastLoggedIn: 'Logged in as',
+        toastRegistered: 'Registered as',
+        toastLoggedOut: 'You have been logged out.',
+        toastNeedSecret: 'Please enter your Secret Key!',
+        toastGenerated: 'Secure password generated!',
+        toastCopied: 'Password copied!'
+      },
+      hi: {
+        locale: 'hi-IN',
+        login: 'लॉगिन',
+        register: 'पंजीकरण',
+        logout: 'लॉगआउट',
+        navHome: 'मुख्य / जागरूकता',
+        navTool: 'पासवर्ड टूल',
+        navUpdates: 'साइबर अपडेट्स',
+        navAbout: 'हमारे बारे में',
+        navAdmin: 'एडमिन / प्रोफाइल',
+        homeBadge: '🛡️ ग्रामीण और वरिष्ठ नागरिक साइबर सुरक्षा अभियान',
+        homeTitle: 'साइबर धोखाधड़ी से सावधान रहें!',
+        homeSubtitle: 'CYBER MATRIX — निनाद पवार की ओर से सभी नागरिकों के लिए सरल, सुरक्षित और ऑफ़लाइन-सक्षम साइबर जागरूकता मंच।',
+        rulesHeading: '४ सुनहरे नियम (हर परिवार के लिए ज़रूरी)',
+        rule1Title: '१. पैसा आने के लिए PIN नहीं लगता',
+        rule1Desc: 'कैशबैक, पेंशन या इनाम पाने के लिए कभी भी UPI PIN न डालें और न ही QR कोड स्कैन करें।',
+        rule2Title: '२. अनजान लिंक और APK न खोलें',
+        rule2Desc: 'WhatsApp पर आई किसी भी .apk फ़ाइल या "बैंक KYC अपडेट" लिंक पर क्लिक न करें।',
+        rule3Title: '३. कॉल पर स्क्रीन शेयरिंग बंद रखें',
+        rule3Desc: 'बैंक कर्मचारी या पुलिस कभी भी AnyDesk ऐप इंस्टॉल करने को नहीं कहते।',
+        rule4Title: '४. निर्णय लेने से पहले सोचें',
+        rule4Desc: 'किसी भी बड़े लेन-देन या OTP साझा करने से पहले परिवार के किसी भरोसेमंद सदस्य से पूछें।',
+        goldenHeading: 'गोल्डन अवर: धोखाधड़ी होने पर तुरंत क्या करें?',
+        step1Title: 'कदम १: १९३० पर कॉल करें',
+        step1Desc: 'तुरंत राष्ट्रीय साइबर क्राइम हेल्पलाइन 1930 पर कॉल करके शिकायत दर्ज करें।',
+        step2Title: 'कदम २: कार्ड और UPI ब्लॉक करें',
+        step2Desc: 'अपने बैंक की आधिकारिक हेल्पलाइन पर कॉल करके खाता अस्थायी रूप से फ्रीज कराएं।',
+        step3Title: 'कदम ३: सबूत सुरक्षित रखें',
+        step3Desc: 'ट्रांज़ैक्शन आईडी, मैसेज और कॉल लॉग के स्क्रीनशॉट संभालकर रखें।',
+        helplineLabel: 'राष्ट्रीय साइबर क्राइम हेल्पलाइन (२४x७ निःशुल्क)',
+        helplinePortal: 'ऑनलाइन शिकायत: cybercrime.gov.in',
+        toolTitle: 'मासिक पासवर्ड जनरेटर',
+        toolSubtitle: '१००% ऑफ़लाइन • SHA-256 एन्क्रिप्शन • याद रखने की ज़रूरत नहीं',
+        lblSecret: 'आपका गुप्त शब्द / फॉर्मूला (Secret Key)',
+        phSecret: 'उदा. MySecret@Key',
+        lblSite: 'अकाउंट / वेबसाइट नाम (वैकल्पिक)',
+        phSite: 'उदा. Gmail, Bank, Server',
+        lblMonth: 'महीना (Month)',
+        lblYear: 'वर्ष (Year)',
+        lblLength: 'पासवर्ड की लंबाई (Length)',
+        months: ['जनवरी','फरवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'],
+        lenOptions: [['12','12 अक्षर'],['16','16 अक्षर (सुझाया गया)'],['20','20 अक्षर']],
+        btnGenerate: 'पासवर्ड तैयार करें',
+        btnCopy: 'कॉपी करें',
+        btnCopied: 'कॉपी हो गया!',
+        toolNote: 'यह टूल कोई भी डेटा सेव नहीं करता और न ही इंटरनेट पर भेजता है। वही Secret Key + Month + Year डालने पर हर बार वही पासवर्ड बनेगा।',
+        updatesTitle: 'ताज़ा साइबर अपडेट्स और अलर्ट्स',
+        updatesSubtitle: 'सक्रिय ऑनलाइन ठगी से बचने के लिए महत्वपूर्ण जानकारी।',
+        u1Badge: 'उच्च सतर्कता',
+        u1Title: 'नकली KYC और WhatsApp .apk फ़ाइल जाल',
+        u1Desc: 'बिजली बिल या बैंक KYC के नाम पर आने वाली .apk फ़ाइलें आपका फ़ोन हैक कर सकती हैं। इन्हें कभी इंस्टॉल न करें।',
+        u2Badge: 'OTP सुरक्षा',
+        u2Title: 'कॉल फॉरवर्डिंग और OTP बायपास से बचाव',
+        u2Desc: 'कूरियर या सिम अपडेट के नाम पर *401* जैसे कोड डायल करने को कहा जाता है। अनजान कोड डायल न करें।',
+        u3Badge: 'बैंकिंग सलाह',
+        u3Title: 'RBI सूचना और टू-फैक्टर ऑथेंटिकेशन (2FA)',
+        u3Desc: 'नेट बैंकिंग, ईमेल और सोशल मीडिया खातों में मज़बूत पासवर्ड और 2FA हमेशा चालू रखें।',
+        aboutBadge: 'C | MATRIX साइबर सुरक्षा पहल',
+        aboutTitle: 'हमारे बारे में (About Us)',
+        aboutMission: 'हमारा उद्देश्य ग्रामीण और वरिष्ठ नागरिकों सहित सभी लोगों को सरल भाषा में साइबर सुरक्षा जानकारी और सुरक्षित ऑफ़लाइन टूल्स उपलब्ध कराना है।',
+        founderName: 'निनाद पवार (Ninad Pawar)',
+        founderRole: 'संस्थापक एवं निदेशक — C | MATRIX',
+        founderCredentials: 'Certified Cyber Security, SOC, Digital Forensic Specialist',
+        founderBio: 'साइबर जागरूकता, पासवर्ड सुरक्षा और सुरक्षित डिजिटल आदतों को जन-जन तक पहुँचाने के लिए समर्पित।',
+        offer1Title: 'साइबर जागरूकता',
+        offer1Desc: 'मराठी, अंग्रेज़ी और हिंदी में सरल सुरक्षा नियम और गोल्डन अवर मार्गदर्शन।',
+        offer2Title: 'ऑफ़लाइन पासवर्ड टूल',
+        offer2Desc: 'आपके ब्राउज़र में ही SHA-256 से सुरक्षित मासिक पासवर्ड बनाने की सुविधा।',
+        offer3Title: 'ताज़ा साइबर अलर्ट्स',
+        offer3Desc: 'नकली KYC, APK और OTP ठगी पर नियमित जानकारी और बचाव उपाय।',
+        adminTitle: 'एडमिन / प्रोफाइल कंसोल',
+        notLoggedIn: 'कृपया एडमिन पैनल देखने के लिए लॉगिन करें।',
+        loggedAccount: 'लॉगिन किया गया खाता',
+        adminDirTitle: 'पंजीकृत उपयोगकर्ता',
+        colName: 'नाम',
+        colEmail: 'ईमेल',
+        colRole: 'भूमिका',
+        lblEmail: 'ईमेल',
+        lblPassword: 'पासवर्ड',
+        lblFullName: 'पूरा नाम',
+        lblRole: 'खाते का प्रकार',
+        roleUser: 'उपयोगकर्ता (User)',
+        roleAdmin: 'एडमिन (Admin)',
+        btnSignIn: 'साइन इन करें',
+        btnCreateAccount: 'खाता बनाएं',
+        errInvalidCreds: 'गलत ईमेल या पासवर्ड।',
+        errEmailExists: 'यह ईमेल पहले से पंजीकृत है।',
+        toastLoggedIn: 'लॉगिन सफल:',
+        toastRegistered: 'पंजीकरण सफल:',
+        toastLoggedOut: 'आप सफलतापूर्वक लॉगआउट हो गए हैं।',
+        toastNeedSecret: 'कृपया अपना गुप्त शब्द (Secret Key) दर्ज करें!',
+        toastGenerated: 'सुरक्षित पासवर्ड तैयार हो गया!',
+        toastCopied: 'पासवर्ड कॉपी हो गया!'
+      }
+    };
+
+    function setText(id, text) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text;
+    }
+
+    function setPlaceholder(id, text) {
+      const el = document.getElementById(id);
+      if (el) el.placeholder = text;
+    }
+
+    function showToast(message, type = 'info') {
+      const box = document.getElementById('toast-box');
+      if (!box) return;
+      const styles = {
+        success: 'bg-emerald-950/90 border-emerald-400/50 text-emerald-200',
+        error: 'bg-rose-950/90 border-rose-400/50 text-rose-200',
+        info: 'bg-slate-900/95 border-cyan-400/50 text-cyan-200'
+      };
+      box.className = `fixed bottom-5 right-5 z-50 max-w-sm px-4 py-3 rounded-xl border text-xs sm:text-sm font-medium shadow-2xl backdrop-blur-xl ${styles[type] || styles.info}`;
+      box.textContent = message;
+      box.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { box.classList.add('hidden'); }, 3000);
+    }
+
+    function updateClock() {
+      const t = TRANSLATIONS[currentLang] || TRANSLATIONS.mr;
+      const now = new Date();
+      try {
+        setText('live-clock-time', now.toLocaleTimeString(t.locale, {
+          hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+        }));
+        setText('live-clock-date', now.toLocaleDateString(t.locale, {
+          weekday: 'short', day: '2-digit', month: 'short', year: 'numeric'
+        }));
+      } catch (e) {
+        setText('live-clock-time', now.toTimeString().slice(0, 8));
+        setText('live-clock-date', now.toDateString());
+      }
+    }
+
+    function populateSelects(t) {
+      const monthEl = document.getElementById('month');
+      if (monthEl) {
+        const prevMonth = monthEl.value || String(new Date().getMonth() + 1).padStart(2, '0');
+        monthEl.innerHTML = t.months.map((m, i) => {
+          const val = String(i + 1).padStart(2, '0');
+          return `<option value="${val}">${val} - ${m}</option>`;
+        }).join('');
+        monthEl.value = prevMonth;
+      }
+
+      const lenEl = document.getElementById('length');
+      if (lenEl) {
+        const prevLen = lenEl.value || '16';
+        lenEl.innerHTML = t.lenOptions.map(([val, label]) => `<option value="${val}">${label}</option>`).join('');
+        lenEl.value = prevLen;
+      }
+
+      const roleEl = document.getElementById('reg-role');
+      if (roleEl) {
+        const prevRole = roleEl.value || 'user';
+        roleEl.innerHTML = `<option value="user">${t.roleUser}</option><option value="admin">${t.roleAdmin}</option>`;
+        roleEl.value = prevRole;
+      }
+    }
+
+    function setLanguage(lang) {
+      if (!TRANSLATIONS[lang]) lang = 'mr';
+      currentLang = lang;
+      try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+      document.documentElement.lang = lang;
+      const t = TRANSLATIONS[lang];
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        const active = btn.dataset.lang === lang;
+        btn.className = active
+          ? 'lang-btn px-2 py-0.5 rounded-full font-semibold transition bg-cyan-400 text-slate-950 shadow-[0_0_10px_rgba(34,211,238,0.4)]'
+          : 'lang-btn px-2 py-0.5 rounded-full font-semibold transition text-slate-300 hover:text-cyan-200';
+      });
+
+      setText('btn-header-login', t.login);
+      setText('btn-header-register', t.register);
+      setText('btn-header-logout', t.logout);
+
+      setText('nav-home', t.navHome);
+      setText('nav-tool', t.navTool);
+      setText('nav-updates', t.navUpdates);
+      setText('nav-about', t.navAbout);
+      setText('nav-admin', t.navAdmin);
+
+      setText('home-badge', t.homeBadge);
+      setText('home-title', t.homeTitle);
+      setText('home-subtitle', t.homeSubtitle);
+      setText('rules-heading', t.rulesHeading);
+      setText('rule1-title', t.rule1Title); setText('rule1-desc', t.rule1Desc);
+      setText('rule2-title', t.rule2Title); setText('rule2-desc', t.rule2Desc);
+      setText('rule3-title', t.rule3Title); setText('rule3-desc', t.rule3Desc);
+      setText('rule4-title', t.rule4Title); setText('rule4-desc', t.rule4Desc);
+      setText('golden-heading', t.goldenHeading);
+      setText('step1-title', t.step1Title); setText('step1-desc', t.step1Desc);
+      setText('step2-title', t.step2Title); setText('step2-desc', t.step2Desc);
+      setText('step3-title', t.step3Title); setText('step3-desc', t.step3Desc);
+      setText('helpline-label', t.helplineLabel);
+      setText('helpline-portal', t.helplinePortal);
+
+      setText('tool-title', t.toolTitle);
+      setText('tool-subtitle', t.toolSubtitle);
+      setText('lbl-secret', t.lblSecret);
+      setPlaceholder('secretKey', t.phSecret);
+      setText('lbl-site', t.lblSite);
+      setPlaceholder('siteName', t.phSite);
+      setText('lbl-month', t.lblMonth);
+      setText('lbl-year', t.lblYear);
+      setText('lbl-length', t.lblLength);
+      setText('btn-generate', t.btnGenerate);
+      setText('copyBtn', t.btnCopy);
+      setText('tool-note', t.toolNote);
+
+      setText('updates-title', t.updatesTitle);
+      setText('updates-subtitle', t.updatesSubtitle);
+      setText('u1-badge', t.u1Badge); setText('u1-title', t.u1Title); setText('u1-desc', t.u1Desc);
+      setText('u2-badge', t.u2Badge); setText('u2-title', t.u2Title); setText('u2-desc', t.u2Desc);
+      setText('u3-badge', t.u3Badge); setText('u3-title', t.u3Title); setText('u3-desc', t.u3Desc);
+
+      setText('about-badge', t.aboutBadge);
+      setText('about-title', t.aboutTitle);
+      setText('about-mission', t.aboutMission);
+      setText('founder-name', t.founderName);
+      setText('founder-role', t.founderRole);
+      setText('founder-credentials', t.founderCredentials);
+      setText('founder-bio', t.founderBio);
+      setText('offer1-title', t.offer1Title); setText('offer1-desc', t.offer1Desc);
+      setText('offer2-title', t.offer2Title); setText('offer2-desc', t.offer2Desc);
+      setText('offer3-title', t.offer3Title); setText('offer3-desc', t.offer3Desc);
+
+      setText('admin-title', t.adminTitle);
+      setText('tab-login', t.login);
+      setText('tab-register', t.register);
+      setText('lbl-login-email', t.lblEmail);
+      setText('lbl-login-password', t.lblPassword);
+      setText('btn-submit-login', t.btnSignIn);
+      setText('lbl-reg-name', t.lblFullName);
+      setText('lbl-reg-email', t.lblEmail);
+      setText('lbl-reg-password', t.lblPassword);
+      setText('lbl-reg-role', t.lblRole);
+      setText('btn-submit-register', t.btnCreateAccount);
+      setText('auth-modal-title', currentAuthTab === 'login' ? t.login : t.register);
+
+      populateSelects(t);
+      updateClock();
+      renderProfilePanel();
+    }
+
+    function navigateTo(pageKey) {
+      const session = getSession();
+      const isAdmin = Boolean(session && session.role && session.role.toLowerCase() === 'admin');
+      if (pageKey === 'admin' && !isAdmin) pageKey = 'home';
+
+      document.querySelectorAll('.page-section').forEach(sec => {
+        sec.classList.remove('page-active');
+        sec.classList.add('page-hidden');
+      });
+      const target = document.getElementById(`page-${pageKey}`);
+      if (target) {
+        target.classList.remove('page-hidden');
+        target.classList.add('page-active');
+      }
+
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        if (btn.id === 'nav-admin' && !isAdmin) {
+          btn.classList.add('hidden');
+          return;
+        }
+        const active = btn.dataset.page === pageKey;
+        btn.className = active
+          ? 'nav-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition border bg-cyan-500/20 text-cyan-300 border-cyan-400/70 shadow-[0_0_14px_rgba(6,182,212,0.28)]'
+          : 'nav-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition border bg-slate-900/60 text-slate-300 border-slate-700/80 hover:border-cyan-500/50 hover:text-cyan-200';
+      });
+
+      if (pageKey === 'admin') renderProfilePanel();
+    }
+
+    function getUsers() {
+      try {
+        const raw = localStorage.getItem(USERS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      const seeded = [
+        { name: 'Ninad Pawar', email: 'ninadcyber88@gmail.com', password: 'neo@81081', role: 'admin' }
+      ];
+      try { localStorage.setItem(USERS_KEY, JSON.stringify(seeded)); } catch (e) {}
+      return seeded;
+    }
+
+    function saveUsers(users) {
+      try { localStorage.setItem(USERS_KEY, JSON.stringify(users)); } catch (e) {}
+    }
+
+    function getSession() {
+      try {
+        const raw = localStorage.getItem(SESSION_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function updateHeaderAuthUI() {
+      const session = getSession();
+      const guestEl = document.getElementById('auth-guest-controls');
+      const userEl = document.getElementById('auth-user-controls');
+      const badge = document.getElementById('logged-user-badge');
+      const navAdmin = document.getElementById('nav-admin');
+      const isAdmin = Boolean(session && session.role && session.role.toLowerCase() === 'admin');
+
+      if (session && guestEl && userEl && badge) {
+        guestEl.classList.add('hidden');
+        userEl.classList.remove('hidden');
+        userEl.classList.add('flex');
+        badge.textContent = `${session.role.toUpperCase()}: ${session.name}`;
+        badge.className = isAdmin
+          ? 'px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-mono font-bold tracking-wider border border-amber-400/60 bg-amber-500/15 text-amber-300 whitespace-nowrap'
+          : 'px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-mono font-bold tracking-wider border border-cyan-400/50 bg-cyan-950/80 text-cyan-200 whitespace-nowrap';
+      } else if (guestEl && userEl) {
+        guestEl.classList.remove('hidden');
+        userEl.classList.add('hidden');
+        userEl.classList.remove('flex');
+      }
+
+      if (navAdmin) {
+        if (isAdmin) {
+          navAdmin.classList.remove('hidden');
+        } else {
+          navAdmin.classList.add('hidden');
+          const adminSec = document.getElementById('page-admin');
+          if (adminSec && adminSec.classList.contains('page-active')) {
+            navigateTo('home');
+          }
+        }
+      }
+      renderProfilePanel();
+    }
+
+    function renderProfilePanel() {
+      const panel = document.getElementById('profile-panel-content');
+      if (!panel) return;
+      const t = TRANSLATIONS[currentLang] || TRANSLATIONS.mr;
+      const session = getSession();
+      const users = getUsers();
+
+      if (!session || session.role.toLowerCase() !== 'admin') {
+        panel.innerHTML = `<div class="p-6 rounded-xl bg-slate-950/75 border border-slate-700 text-center text-slate-300 text-sm">${t.notLoggedIn}</div>`;
+        return;
+      }
+
+      const rows = users.map(u => `
+        <tr class="border-t border-slate-800">
+          <td class="py-2.5 px-3 text-slate-100">${u.name}</td>
+          <td class="py-2.5 px-3 text-slate-300 font-mono text-xs">${u.email}</td>
+          <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded text-[11px] font-mono uppercase ${u.role.toLowerCase() === 'admin' ? 'bg-amber-500/20 text-amber-300' : 'bg-cyan-500/20 text-cyan-300'}">${u.role}</span></td>
+        </tr>
+      `).join('');
+
+      panel.innerHTML = `
+        <div class="p-5 rounded-xl bg-slate-950/75 border border-cyan-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p class="text-xs text-slate-400">${t.loggedAccount}</p>
+            <h3 class="text-xl font-bold text-white mt-0.5">${session.name}</h3>
+            <p class="text-sm font-mono text-cyan-300">${session.email}</p>
+          </div>
+          <span class="self-start sm:self-center px-3 py-1.5 rounded-lg text-xs font-mono font-bold uppercase bg-amber-500/20 text-amber-300 border border-amber-400/50">
+            ${session.role}
+          </span>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-slate-700 bg-slate-950/80">
+          <div class="px-4 py-2.5 border-b border-slate-800 text-xs font-bold text-amber-300">
+            ${t.adminDirTitle} (${users.length})
+          </div>
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-900/90 text-slate-400 text-xs">
+              <tr>
+                <th class="py-2 px-3">${t.colName}</th>
+                <th class="py-2 px-3">${t.colEmail}</th>
+                <th class="py-2 px-3">${t.colRole}</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function openAuthModal(tab = 'login') {
+      const modal = document.getElementById('authModal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      switchAuthTab(tab);
+    }
+
+    function closeAuthModal() {
+      const modal = document.getElementById('authModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+      const loginErr = document.getElementById('login-error');
+      const regErr = document.getElementById('reg-error');
+      if (loginErr) loginErr.classList.add('hidden');
+      if (regErr) regErr.classList.add('hidden');
+    }
+
+    function switchAuthTab(tab) {
+      currentAuthTab = tab;
+      const isLogin = tab === 'login';
+      const t = TRANSLATIONS[currentLang] || TRANSLATIONS.mr;
+      setText('auth-modal-title', isLogin ? t.login : t.register);
+      const loginForm = document.getElementById('login-form');
+      const regForm = document.getElementById('register-form');
+      const tabLogin = document.getElementById('tab-login');
+      const tabReg = document.getElementById('tab-register');
+      if (loginForm) loginForm.classList.toggle('hidden', !isLogin);
+      if (regForm) regForm.classList.toggle('hidden', isLogin);
+      if (tabLogin) {
+        tabLogin.className = isLogin
+          ? 'py-2.5 text-xs font-bold border-b-2 border-cyan-400 text-cyan-300'
+          : 'py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-400 hover:text-slate-200';
+      }
+      if (tabReg) {
+        tabReg.className = !isLogin
+          ? 'py-2.5 text-xs font-bold border-b-2 border-cyan-400 text-cyan-300'
+          : 'py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-400 hover:text-slate-200';
+      }
+    }
+
+    function handleLogin(event) {
+      event.preventDefault();
+      const t = TRANSLATIONS[currentLang] || TRANSLATIONS.mr;
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const password = document.getElementById('login-password').value;
+      const errEl = document.getElementById('login-error');
+      const users = getUsers();
+      const found = users.find(u => u.email.toLowerCase() === email && u.password === password);
+
+      if (!found) {
+        if (errEl) {
+          errEl.textContent = t.errInvalidCreds;
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      try {
+        localStorage.setItem(SESSION_KEY, JSON.stringify({ name: found.name, email: found.email, role: found.role }));
+      } catch (e) {}
+      if (errEl) errEl.classList.add('hidden');
+      closeAuthModal();
+      updateHeaderAuthUI();
+      showToast(`${t.toastLoggedIn} ${found.role.toUpperCase()}: ${found.name}`, 'success');
+    }
+
+    function handleRegister(event) {
+      event.preventDefault();
+      const t = TRANSLATIONS[currentLang] || TRANSLATIONS.mr;
+      const name = document.getElementById('reg-name').value.trim();
+      const email = document.getElementById('reg-email').value.trim().toLowerCase();
+      const password = document.getElementById('reg-password').value;
+      const role = document.getElementById('reg-role').value;
+      const errEl = document.getElementById('reg-error');
+      const users = getUsers();
+
+      if (users.some(u => u.email.toLowerCase() === email)) {
+        if (errEl) {
+          errEl.textContent = t.errEmailExists;
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      users.push({ name, email, password, role });
+      saveUsers(users);
+      try {
+        localStorage.setItem(SESSION_KEY, JSON.stringify({ name, email, role }));
+      } catch (e) {}
+      if (errEl) errEl.classList.add('hidden');
+      closeAuthModal();
+      updateHeaderAuthUI();
+      showToast(`${t.toastRegistered} ${role.toUpperCase()}: ${name}`, 'success');
+    }
+
+    function logoutUser() {
+      try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+      updateHeaderAuthUI();
+      navigateTo('home');
+      showToast((TRANSLATIONS[currentLang] || TRANSLATIONS.mr).toastLoggedOut, 'info');
+    }
+
+    function toggleSecretVisibility() {
+      const input = document.getElementById('secretKey');
+      const btn = document.getElementById('toggleSecret');
+      if (!input || !btn) return;
+      const isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      btn.textContent = isHidden ? '🙈' : '👁️';
+    }
+
+    async function generateMonthlyPassword() {
+      const t = TRANSLATIONS[currentLang] || TRANSLATIONS.mr;
+      const secret = document.getElementById('secretKey').value.trim();
+      const site = document.getElementById('siteName').value.trim().toLowerCase();
+      const month = document.getElementById('month').value;
+      const year = document.getElementById('year').value.trim();
+      const length = parseInt(document.getElementById('length').value, 10) || 16;
+
+      if (!secret) {
+        showToast(t.toastNeedSecret, 'error');
+        return;
+      }
+
+      const rawInput = `${secret}::${site}::${year}-${month}::V1`;
+      const data = new TextEncoder().encode(rawInput);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+
+      const upper = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      const lower = 'abcdefghijklmnopqrstuvwxyz';
+      const nums = '0123456789';
+      const syms = '@#$%&*!?+-=';
+      const allChars = upper + lower + nums + syms;
+
+      const pw = [
+        upper[hashArray[0] % upper.length],
+        lower[hashArray[1] % lower.length],
+        nums[hashArray[2] % nums.length],
+        syms[hashArray[3] % syms.length],
+      ];
+
+      for (let i = 4; i < length; i++) {
+        pw.push(allChars[hashArray[i % hashArray.length] % allChars.length]);
+      }
+      for (let i = pw.length - 1; i > 0; i--) {
+        const j = hashArray[(i + 7) % hashArray.length] % (i + 1);
+        [pw[i], pw[j]] = [pw[j], pw[i]];
+      }
+
+      document.getElementById('passwordResult').textContent = pw.join('');
+      document.getElementById('outputBox').classList.remove('hidden');
+      setText('copyBtn', t.btnCopy);
+      showToast(t.toastGenerated, 'success');
+    }
+
+    function copyGeneratedPassword() {
+      const t = TRANSLATIONS[currentLang] || TRANSLATIONS.mr;
+      const pwEl = document.getElementById('passwordResult');
+      const pw = pwEl ? pwEl.textContent : '';
+      if (!pw) return;
+      const ta = document.createElement('textarea');
+      ta.value = pw;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      setText('copyBtn', t.btnCopied);
+      showToast(t.toastCopied, 'success');
+      setTimeout(() => { setText('copyBtn', (TRANSLATIONS[currentLang] || TRANSLATIONS.mr).btnCopy); }, 2000);
+    }
+
+    function initParticles() {
+      const canvas = document.getElementById('cyberCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const resize = () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      };
+      window.addEventListener('resize', resize);
+      resize();
+
+      const particles = Array.from({ length: 24 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 6 + 3,
+        vx: (Math.random() - 0.5) * 0.6,
+        vy: (Math.random() - 0.5) * 0.6,
+        alpha: Math.random() * 0.4 + 0.3
+      }));
+
+      function loop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < -30 || p.x > canvas.width + 30) p.vx *= -1;
+          if (p.y < -30 || p.y > canvas.height + 30) p.vy *= -1;
+
+          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3.5);
+          grad.addColorStop(0, `rgba(34, 211, 238, ${p.alpha})`);
+          grad.addColorStop(1, 'rgba(6, 182, 212, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * 3.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        requestAnimationFrame(loop);
+      }
+      loop();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        currentLang = localStorage.getItem(LANG_KEY) || 'mr';
+      } catch (e) {
+        currentLang = 'mr';
+      }
+
+      try { initParticles(); } catch (e) {}
+      try {
+        const yearEl = document.getElementById('year');
+        if (yearEl) yearEl.value = new Date().getFullYear();
+      } catch (e) {}
+
+      try { getUsers(); } catch (e) {}
+      try { setLanguage(currentLang); } catch (e) {}
+      try { updateHeaderAuthUI(); } catch (e) {}
+      try { navigateTo('home'); } catch (e) {}
+      try { updateClock(); setInterval(updateClock, 1000); } catch (e) {}
+    });
+  </script>
+</body>
+</html>
