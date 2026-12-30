@@ -1,321 +1,187 @@
 <!DOCTYPE html>
-<html lang="mr" class="dark">
+<html lang="mr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CYBER MATRIX — Home / Awareness</title>
+  <title>CYBER MATRIX — C | MATRIX — Ninad Pawar</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Noto Sans Devanagari"', 'Inter', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          }
-        }
-      }
-    };
-  </script>
   <style>
-    /* Security Vault Grid */
-    .vault-grid {
-      background-size: 40px 40px;
-      background-image:
-        linear-gradient(to right, rgba(6, 182, 212, 0.08) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(6, 182, 212, 0.08) 1px, transparent 1px);
+    body {
+      background: #020617;
+      color: #f8fafc;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
     }
-
-    /* Ambient Floating Orbs */
-    @keyframes float-light-1 {
-      0% { transform: translate(-10%, -10%) scale(1); opacity: 0.28; }
-      33% { transform: translate(55vw, 30vh) scale(1.35); opacity: 0.55; }
-      66% { transform: translate(20vw, 70vh) scale(0.9); opacity: 0.35; }
-      100% { transform: translate(-10%, -10%) scale(1); opacity: 0.28; }
-    }
-    @keyframes float-light-2 {
-      0% { transform: translate(80vw, 80vh) scale(1.2); opacity: 0.32; }
-      33% { transform: translate(20vw, 40vh) scale(0.85); opacity: 0.6; }
-      66% { transform: translate(70vw, 10vh) scale(1.45); opacity: 0.28; }
-      100% { transform: translate(80vw, 80vh) scale(1.2); opacity: 0.32; }
-    }
-    .orb-1 { animation: float-light-1 20s ease-in-out infinite; }
-    .orb-2 { animation: float-light-2 24s ease-in-out infinite; }
-
-    /* Spinning Dashed Ring */
-    @keyframes spin-slow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-    .animate-spin-slow { animation: spin-slow 28s linear infinite; }
-
-    /* Arial Black Clock Font */
-    .arial-black-clock {
+    .clock-font {
       font-family: 'Arial Black', 'Arial Bold', Gadget, sans-serif;
       font-weight: 900;
     }
-
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #020617; }
-    ::-webkit-scrollbar-thumb { background: rgba(34, 211, 238, 0.35); border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(34, 211, 238, 0.6); }
+    .vault-grid {
+      background-image:
+        linear-gradient(to right, rgba(34, 211, 238, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(34, 211, 238, 0.06) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin-slow {
+      animation: spinSlow 45s linear infinite;
+    }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-cyan-500 selection:text-slate-950 relative overflow-x-hidden font-sans">
+<body class="min-h-screen flex flex-col relative selection:bg-cyan-500/30 selection:text-cyan-200">
 
-  <!-- Animated Cyan Particles Canvas -->
-  <canvas id="cyberCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
-  <div class="fixed inset-0 vault-grid pointer-events-none z-0"></div>
-  <div class="fixed top-0 left-0 w-[550px] h-[550px] bg-cyan-500/20 rounded-full blur-[150px] pointer-events-none orb-1 z-0"></div>
-  <div class="fixed top-0 left-0 w-[600px] h-[600px] bg-teal-400/20 rounded-full blur-[160px] pointer-events-none orb-2 z-0"></div>
-
-  <!-- Slow-Spinning Dashed Ring -->
-  <div class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none z-0 opacity-20">
-    <div class="w-[560px] h-[560px] border-2 border-dashed border-cyan-400 rounded-full animate-spin-slow flex items-center justify-center shadow-[0_0_50px_rgba(6,182,212,0.3)]">
-      <div class="w-[400px] h-[400px] border border-teal-300/40 rounded-full border-t-transparent"></div>
-    </div>
+  <!-- Animated Background -->
+  <div class="fixed inset-0 -z-20 vault-grid pointer-events-none"></div>
+  <div class="fixed top-20 -left-24 w-96 h-96 rounded-full bg-cyan-500/15 blur-3xl -z-20 pointer-events-none"></div>
+  <div class="fixed bottom-10 -right-24 w-96 h-96 rounded-full bg-teal-500/15 blur-3xl -z-20 pointer-events-none"></div>
+  <div class="fixed inset-0 flex items-center justify-center -z-20 pointer-events-none opacity-20">
+    <div class="w-[520px] h-[520px] rounded-full border border-dashed border-cyan-400/40 spin-slow"></div>
   </div>
+  <canvas id="particleCanvas" class="fixed inset-0 -z-10 pointer-events-none"></canvas>
 
-  <!-- Fixed 2-Section Horizontal Top Header -->
-  <header class="fixed top-0 inset-x-0 z-40 bg-slate-950/90 backdrop-blur-xl border-b border-cyan-400/35 shadow-[0_4px_30px_rgba(6,182,212,0.2)]">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3 flex flex-row items-center justify-between gap-2 sm:gap-4">
-      <!-- Left/Center: Branding -->
-      <div class="flex-1 min-w-0 flex flex-col items-center justify-center text-center pr-1 sm:pr-2">
-        <div class="text-xl sm:text-4xl md:text-5xl font-extrabold tracking-[0.12em] sm:tracking-[0.2em] uppercase font-mono text-cyan-300 drop-shadow-[0_0_24px_rgba(34,211,238,0.65)] leading-tight whitespace-nowrap truncate max-w-full">
-          CYBER MATRIX
-        </div>
-        <div class="text-[11px] sm:text-lg md:text-xl font-bold font-mono text-slate-100 tracking-wider mt-0.5 whitespace-nowrap truncate max-w-full">
-          C <span class="text-rose-500 font-black mx-0.5 sm:mx-1">|</span> MATRIX — Ninad Pawar
-        </div>
-      </div>
-
-      <!-- Right Edge Stack: Clock/Date -> Language Switcher -> Auth Controls -->
-      <div class="shrink-0 flex flex-col items-end justify-center gap-1.5 sm:gap-2">
-        <!-- Top: Real-Time Clock & Date (Arial Black, matching cyan color) -->
-        <div class="inline-flex flex-col items-end justify-center px-3 py-1 rounded-xl bg-slate-950/75 border border-cyan-400/35 shadow-[0_0_16px_rgba(6,182,212,0.18)]">
-          <div id="live-clock-time" class="arial-black-clock text-lg sm:text-xl md:text-2xl font-black text-cyan-300 tracking-wider leading-tight">--:--:--</div>
-          <div id="live-clock-date" class="arial-black-clock text-xs sm:text-sm md:text-base font-black text-cyan-300 tracking-wide leading-tight mt-0.5">---, -- --- ----</div>
-        </div>
-
-        <!-- Middle: Language Switcher (मराठी default, English, हिंदी) -->
-        <div class="inline-flex items-center gap-1 p-0.5 rounded-full bg-slate-950/85 border border-cyan-500/35 text-[10px] sm:text-xs font-mono">
-          <button type="button" data-lang="mr" onclick="setLanguage('mr')" class="lang-btn px-2 py-0.5 rounded-full font-semibold transition">मराठी</button>
-          <button type="button" data-lang="en" onclick="setLanguage('en')" class="lang-btn px-2 py-0.5 rounded-full font-semibold transition">English</button>
-          <button type="button" data-lang="hi" onclick="setLanguage('hi')" class="lang-btn px-2 py-0.5 rounded-full font-semibold transition">हिंदी</button>
-        </div>
-
-        <!-- Bottom: Auth Controls -->
-        <div id="authControls" class="flex items-center justify-end gap-1.5 flex-wrap">
-          <div id="auth-guest-controls" class="flex items-center gap-1.5">
-            <button id="btn-header-login" type="button" onclick="openAuthModal('login')" class="px-2.5 py-1 rounded-lg text-[10px] sm:text-xs font-mono font-semibold bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 border border-cyan-400/40 transition whitespace-nowrap">
-              लॉगिन
-            </button>
-            <button id="btn-header-register" type="button" onclick="openAuthModal('register')" class="px-2.5 py-1 rounded-lg text-[10px] sm:text-xs font-mono font-semibold bg-gradient-to-r from-teal-400 to-cyan-400 hover:from-teal-300 hover:to-cyan-300 text-slate-950 transition shadow-[0_0_14px_rgba(34,211,238,0.3)] whitespace-nowrap">
-              नोंदणी
-            </button>
+  <!-- Fixed 2-Section Header -->
+  <header class="sticky top-0 z-40 border-b border-cyan-400/25 bg-slate-950/90 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-4 py-3 space-y-3">
+      <!-- Top Row: Brand + Right Controls -->
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <!-- Brand -->
+        <div class="text-center md:text-left">
+          <div class="text-2xl sm:text-3xl font-mono font-black tracking-[0.2em] text-cyan-300 drop-shadow-[0_0_12px_rgba(34,211,238,0.45)]">
+            CYBER MATRIX
           </div>
-          <div id="auth-user-controls" class="hidden items-center gap-1.5">
-            <span id="logged-user-badge" class="px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-mono border border-emerald-400/50 bg-emerald-500/15 text-emerald-300 whitespace-nowrap"></span>
-            <button id="btn-header-logout" type="button" onclick="logoutUser()" class="px-2.5 py-1 rounded-lg text-[10px] sm:text-xs font-mono font-semibold bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-400/40 transition whitespace-nowrap">
-              बाहेर पडा
-            </button>
+          <div class="text-xs sm:text-sm font-mono tracking-widest text-slate-200">
+            C <span class="text-rose-400 font-bold">|</span> MATRIX — Ninad Pawar
+          </div>
+        </div>
+
+        <!-- Right Stack: Pill Clock + Lang + Auth -->
+        <div class="flex flex-col items-center md:items-end gap-2">
+          <!-- Single-Line Arial Black Clock & Date Pill Badge -->
+          <div class="inline-flex items-center gap-2 rounded-xl border border-cyan-400/40 bg-slate-950/90 px-3 py-1.5 shadow-[0_0_15px_rgba(34,211,238,0.18)]">
+            <span class="text-cyan-400 text-xs">🕒</span>
+            <span id="live-clock-time" class="clock-font text-cyan-300 text-xs sm:text-sm tracking-wider">--:--:-- --</span>
+            <span class="h-4 w-px bg-cyan-400/40"></span>
+            <span class="text-cyan-400 text-xs">📅</span>
+            <span id="live-clock-date" class="clock-font text-cyan-300 text-xs sm:text-sm tracking-wider">-- -- ----</span>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center md:justify-end gap-2">
+            <!-- Language Switcher -->
+            <div class="inline-flex rounded-xl border border-slate-700 bg-slate-900/80 p-0.5 text-xs">
+              <button type="button" onclick="setLanguage('mr')" id="lang-mr" class="lang-btn px-2.5 py-1 rounded-lg font-semibold transition">मराठी</button>
+              <button type="button" onclick="setLanguage('en')" id="lang-en" class="lang-btn px-2.5 py-1 rounded-lg font-semibold transition">English</button>
+              <button type="button" onclick="setLanguage('hi')" id="lang-hi" class="lang-btn px-2.5 py-1 rounded-lg font-semibold transition">हिंदी</button>
+            </div>
+
+            <!-- Auth Buttons -->
+            <div id="authControls" class="flex items-center gap-2">
+              <button type="button" onclick="openAuthModal('login')" data-i18n="btnLogin" class="px-3 py-1 rounded-xl border border-cyan-400/40 bg-slate-900 hover:bg-slate-800 text-cyan-200 text-xs font-semibold transition">लॉगिन</button>
+              <button type="button" onclick="openAuthModal('register')" data-i18n="btnRegister" class="px-3 py-1 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-bold transition">नोंदणी</button>
+            </div>
           </div>
         </div>
       </div>
+
+      <!-- Bottom Row: Navigation Tabs -->
+      <nav class="flex flex-wrap justify-center gap-2 pt-1">
+        <button id="nav-home" data-page="home" onclick="navigateTo('home')" data-i18n="navHome" class="nav-btn px-3.5 py-1.5 rounded-xl border text-xs sm:text-sm font-semibold transition">मुख्य / जनजागृती</button>
+        <button id="nav-tool" data-page="tool" onclick="navigateTo('tool')" data-i18n="navTool" class="nav-btn px-3.5 py-1.5 rounded-xl border text-xs sm:text-sm font-semibold transition">पासवर्ड टूल</button>
+        <button id="nav-updates" data-page="updates" onclick="navigateTo('updates')" data-i18n="navUpdates" class="nav-btn px-3.5 py-1.5 rounded-xl border text-xs sm:text-sm font-semibold transition">सायबर अपडेट्स</button>
+        <button id="nav-about" data-page="about" onclick="navigateTo('about')" data-i18n="navAbout" class="nav-btn px-3.5 py-1.5 rounded-xl border text-xs sm:text-sm font-semibold transition">आमच्याबद्दल</button>
+        <button id="nav-admin" data-page="admin" onclick="navigateTo('admin')" data-i18n="navAdmin" class="nav-btn hidden px-3.5 py-1.5 rounded-xl border text-xs sm:text-sm font-semibold transition">अ‍ॅडमिन / प्रोफाइल</button>
+      </nav>
     </div>
   </header>
 
-  <!-- Toast Notification -->
-  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm px-4 py-3 rounded-xl border text-xs sm:text-sm font-medium shadow-2xl backdrop-blur-xl"></div>
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
 
-  <!-- Main Content: Home / Awareness (page-home) -->
-  <main class="relative z-10 flex-1 max-w-5xl w-full mx-auto px-4 pt-44 sm:pt-48 lg:pt-44 pb-12">
-    <section id="page-home" class="rounded-3xl border border-cyan-400/35 bg-slate-900/85 backdrop-blur-2xl p-6 sm:p-8 shadow-[0_0_50px_rgba(6,182,212,0.18)] space-y-6">
-      <div class="space-y-2.5">
-        <div id="home-badge" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-950/90 border border-cyan-400/40 text-cyan-300 text-xs font-semibold"></div>
-        <h1 id="home-title" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight"></h1>
-        <p id="home-subtitle" class="text-slate-300 text-sm sm:text-base leading-relaxed"></p>
-      </div>
+    <!-- Page 1: Home / Awareness -->
+    <section id="page-home" class="page-section rounded-3xl border border-cyan-400/35 bg-slate-900/85 backdrop-blur-xl p-6 sm:p-8 space-y-5">
+      <span data-i18n="heroBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono border border-cyan-400/40 bg-cyan-500/10 text-cyan-200">
+        🛡️ ग्रामीण व ज्येष्ठ नागरिक सायबर सुरक्षा मोहीम
+      </span>
+      <h1 data-i18n="heroTitle" class="text-2xl sm:text-3xl font-bold text-cyan-300">
+        सायबर फसवणुकीपासून सावध राहा!
+      </h1>
+      <p data-i18n="heroDesc" class="text-slate-300 text-sm leading-relaxed">
+        CYBER MATRIX — निनाद पवार यांच्या वतीने सर्व नागरिकांसाठी सोपे, सुरक्षित आणि ऑफलाइन-समर्थित सायबर जनजागृती व्यासपीठ.
+      </p>
 
-      <!-- 4 Golden Rules (Responsive 2x2 Grid) -->
-      <div>
-        <h2 id="rules-heading" class="text-lg font-bold text-cyan-300 mb-3"></h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="p-4 rounded-xl bg-slate-950/75 border border-cyan-500/25 hover:border-cyan-400/50 transition">
-            <h3 id="rule1-title" class="text-cyan-300 font-bold text-sm mb-1.5"></h3>
-            <p id="rule1-desc" class="text-slate-300 text-sm leading-relaxed"></p>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-950/75 border border-cyan-500/25 hover:border-cyan-400/50 transition">
-            <h3 id="rule2-title" class="text-cyan-300 font-bold text-sm mb-1.5"></h3>
-            <p id="rule2-desc" class="text-slate-300 text-sm leading-relaxed"></p>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-950/75 border border-cyan-500/25 hover:border-cyan-400/50 transition">
-            <h3 id="rule3-title" class="text-cyan-300 font-bold text-sm mb-1.5"></h3>
-            <p id="rule3-desc" class="text-slate-300 text-sm leading-relaxed"></p>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-950/75 border border-cyan-500/25 hover:border-cyan-400/50 transition">
-            <h3 id="rule4-title" class="text-cyan-300 font-bold text-sm mb-1.5"></h3>
-            <p id="rule4-desc" class="text-slate-300 text-sm leading-relaxed"></p>
-          </div>
+      <h2 data-i18n="rulesHeading" class="text-lg font-mono font-bold text-cyan-300 pt-2">
+        ४ सुवर्ण नियम (घरातील प्रत्येकाने लक्षात ठेवा)
+      </h2>
+      <div class="grid sm:grid-cols-2 gap-3 text-sm">
+        <div class="rounded-2xl border border-slate-700 bg-slate-950/70 p-4">
+          <h3 data-i18n="rule1Title" class="font-bold text-cyan-200 mb-1">१. पैसा येण्यासाठी PIN लागत नाही</h3>
+          <p data-i18n="rule1Desc" class="text-slate-300 text-xs leading-relaxed">कॅशबॅक, पेन्शन किंवा बक्षीस मिळवण्यासाठी कधीही UPI PIN टाकू नका किंवा QR कोड स्कॅन करू नका.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-700 bg-slate-950/70 p-4">
+          <h3 data-i18n="rule2Title" class="font-bold text-cyan-200 mb-1">२. अज्ञात लिंक व APK उघडू नका</h3>
+          <p data-i18n="rule2Desc" class="text-slate-300 text-xs leading-relaxed">WhatsApp वर आलेली कोणतीही .apk फाईल किंवा 'बँक KYC अपडेट' लिंकवर क्लिक करू नका.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-700 bg-slate-950/70 p-4">
+          <h3 data-i18n="rule3Title" class="font-bold text-cyan-200 mb-1">३. कॉलवर स्क्रीन शेअरिंग बंद ठेवा</h3>
+          <p data-i18n="rule3Desc" class="text-slate-300 text-xs leading-relaxed">अनोळखी व्यक्ती किंवा 'कस्टमर केअर' सांगणाऱ्याच्या म्हणण्यावरून AnyDesk/TeamViewer अ‍ॅप डाउनलोड करू नका.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-700 bg-slate-950/70 p-4">
+          <h3 data-i18n="rule4Title" class="font-bold text-cyan-200 mb-1">४. निर्णय घेण्यापूर्वी विचारा</h3>
+          <p data-i18n="rule4Desc" class="text-slate-300 text-xs leading-relaxed">कोणीही घाई करत असल्यास किंवा घाबरवत असल्यास आधी कुटुंबातील व्यक्तीशी बोला आणि पडताळणी करा.</p>
         </div>
       </div>
 
-      <!-- Golden Hour Emergency Steps -->
-      <div class="p-5 rounded-2xl bg-rose-950/35 border border-rose-500/40 space-y-3">
-        <h2 id="golden-heading" class="text-lg font-bold text-rose-300"></h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <div class="p-3.5 rounded-xl bg-slate-950/80 border border-rose-500/25">
-            <div id="step1-title" class="text-rose-300 font-bold text-sm mb-1"></div>
-            <p id="step1-desc" class="text-slate-300 text-xs sm:text-sm leading-relaxed"></p>
-          </div>
-          <div class="p-3.5 rounded-xl bg-slate-950/80 border border-rose-500/25">
-            <div id="step2-title" class="text-rose-300 font-bold text-sm mb-1"></div>
-            <p id="step2-desc" class="text-slate-300 text-xs sm:text-sm leading-relaxed"></p>
-          </div>
-          <div class="p-3.5 rounded-xl bg-slate-950/80 border border-rose-500/25">
-            <div id="step3-title" class="text-rose-300 font-bold text-sm mb-1"></div>
-            <p id="step3-desc" class="text-slate-300 text-xs sm:text-sm leading-relaxed"></p>
-          </div>
-        </div>
+      <div class="rounded-2xl border border-rose-500/40 bg-rose-950/30 p-4 text-sm text-rose-200">
+        <strong data-i18n="helplineTitle">गोल्डन अवर (फसवणूक झाल्यास लगेच काय करावे?):</strong>
+        <span data-i18n="helplineText">फसवणूक झाल्यास तात्काळ 1930 वर कॉल करा किंवा cybercrime.gov.in वर तक्रार नोंदवा.</span>
       </div>
 
-      <!-- 1930 Emergency Helpline Banner -->
-      <div class="p-5 rounded-2xl bg-gradient-to-r from-[#0b7ec2]/90 to-cyan-700/90 border border-cyan-300/40 text-center space-y-1 shadow-[0_0_25px_rgba(11,126,194,0.3)]">
-        <div id="helpline-label" class="text-xs sm:text-sm font-semibold text-cyan-100"></div>
-        <div class="text-3xl sm:text-4xl font-extrabold font-mono text-yellow-300 tracking-widest">1930</div>
-        <div id="helpline-portal" class="text-xs sm:text-sm font-bold text-white"></div>
+      <div class="rounded-2xl bg-gradient-to-r from-cyan-600 to-sky-600 p-4 text-center shadow-[0_0_20px_rgba(6,182,212,0.3)]">
+        <div class="text-3xl font-black font-mono text-amber-300 tracking-widest">1930</div>
+        <div class="text-xs font-semibold text-white mt-0.5">Online Complaint: cybercrime.gov.in</div>
       </div>
     </section>
-  </main>
 
-  <!-- Centered English-Only Footer -->
-  <footer class="relative z-10 border-t border-cyan-500/30 bg-slate-950/90 backdrop-blur-xl">
-    <div class="max-w-5xl mx-auto px-4 py-4 text-center">
-      <p class="text-xs text-slate-400">
-        © 2026 CYBER MATRIX — C | MATRIX — Ninad Pawar. All rights reserved.
-      </p>
-    </div>
-  </footer>
-
-  <!-- Auth Modal (#authModal) — No Admin Credentials Hint -->
-  <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
-    <div class="w-full max-w-md rounded-2xl border border-cyan-400/50 bg-slate-900 shadow-[0_0_60px_rgba(6,182,212,0.28)] overflow-hidden">
-      <div class="flex items-center justify-between px-5 py-4 bg-[#082638] border-b border-cyan-500/30">
-        <h3 id="auth-modal-title" class="text-lg font-bold text-cyan-300"></h3>
-        <button type="button" onclick="closeAuthModal()" aria-label="Close" class="text-slate-400 hover:text-white text-xl leading-none px-1">&times;</button>
+    <!-- Page 2: Offline Password Tool -->
+    <section id="page-tool" class="page-section hidden rounded-3xl border border-cyan-400/35 bg-slate-900/85 backdrop-blur-xl p-6 sm:p-8 space-y-5">
+      <div>
+        <h2 data-i18n="toolTitle" class="text-xl sm:text-2xl font-mono font-bold text-cyan-300">ऑफलाइन पासवर्ड जनरेटर (SHA-256)</h2>
+        <p data-i18n="toolSub" class="text-xs text-slate-400 mt-1">100% Offline • डेटा कुठेही सेव्ह किंवा अपलोड होत नाही.</p>
       </div>
 
-      <div class="grid grid-cols-2 bg-slate-950 border-b border-slate-800">
-        <button type="button" id="tab-login" onclick="switchAuthTab('login')" class="py-2.5 text-xs font-bold border-b-2 border-cyan-400 text-cyan-300"></button>
-        <button type="button" id="tab-register" onclick="switchAuthTab('register')" class="py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-400 hover:text-slate-200"></button>
-      </div>
+      <div class="space-y-4">
+        <div>
+          <label for="secretKey" data-i18n="labelSecret" class="block text-sm text-slate-300 mb-1.5">तुमचा गुप्त शब्द / फॉर्म्युला (Secret Key)</label>
+          <div class="relative flex items-center">
+            <input id="secretKey" type="password" placeholder="उदा. MySecret@Key" class="w-full px-4 py-2.5 pr-12 rounded-xl bg-slate-950 border border-slate-700 text-sm font-mono focus:border-cyan-400 outline-none" />
+            <button type="button" id="toggleSecret" onclick="toggleSecretVisibility()" class="absolute right-3 text-lg text-slate-400 hover:text-cyan-300">👁️</button>
+          </div>
+        </div>
 
-      <div class="p-5">
-        <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
-          <div>
-            <label for="login-email" id="lbl-login-email" class="block text-xs text-slate-300 mb-1"></label>
-            <input type="email" id="login-email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-950 border border-slate-600 text-slate-100 text-sm focus:outline-none focus:border-cyan-400" />
-          </div>
-          <div>
-            <label for="login-password" id="lbl-login-password" class="block text-xs text-slate-300 mb-1"></label>
-            <input type="password" id="login-password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-950 border border-slate-600 text-slate-100 text-sm focus:outline-none focus:border-cyan-400" />
-          </div>
-          <p id="login-error" class="hidden text-xs text-rose-400"></p>
-          <button type="submit" id="btn-submit-login" class="w-full py-2.5 rounded-lg bg-gradient-to-r from-teal-400 via-cyan-500 to-sky-500 hover:from-teal-300 hover:to-sky-400 text-slate-950 font-bold text-sm transition"></button>
-        </form>
+        <div>
+          <label for="siteName" data-i18n="labelSite" class="block text-sm text-slate-300 mb-1.5">अकाउंट / वेबसाईट नाव (ऐच्छिक)</label>
+          <input id="siteName" type="text" placeholder="उदा. Gmail, Bank, Server" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm font-mono focus:border-cyan-400 outline-none" />
+        </div>
 
-        <form id="register-form" onsubmit="handleRegister(event)" class="hidden space-y-4">
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <div>
-            <label for="reg-name" id="lbl-reg-name" class="block text-xs text-slate-300 mb-1"></label>
-            <input type="text" id="reg-name" required class="w-full px-3.5 py-2.5 rounded-lg bg-slate-950 border border-slate-600 text-slate-100 text-sm focus:outline-none focus:border-cyan-400" />
+            <label for="month" data-i18n="labelMonth" class="block text-xs text-slate-300 mb-1">महिना (Month)</label>
+            <select id="month" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm font-mono"></select>
           </div>
           <div>
-            <label for="reg-email" id="lbl-reg-email" class="block text-xs text-slate-300 mb-1"></label>
-            <input type="email" id="reg-email" required placeholder="name@example.com" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-950 border border-slate-600 text-slate-100 text-sm focus:outline-none focus:border-cyan-400" />
+            <label for="year" data-i18n="labelYear" class="block text-xs text-slate-300 mb-1">वर्ष (Year)</label>
+            <input id="year" type="number" min="2000" max="2100" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm font-mono" />
           </div>
-          <div>
-            <label for="reg-password" id="lbl-reg-password" class="block text-xs text-slate-300 mb-1"></label>
-            <input type="password" id="reg-password" required minlength="4" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-950 border border-slate-600 text-slate-100 text-sm focus:outline-none focus:border-cyan-400" />
+          <div class="col-span-2 sm:col-span-1">
+            <label for="length" data-i18n="labelLength" class="block text-xs text-slate-300 mb-1">लांबी (Length)</label>
+            <select id="length" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm font-mono">
+              <option value="12">12</option>
+              <option value="16" selected>16</option>
+              <option value="20">20</option>
+            </select>
           </div>
-          <div>
-            <label for="reg-role" id="lbl-reg-role" class="block text-xs text-slate-300 mb-1"></label>
-            <select id="reg-role" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-950 border border-slate-600 text-slate-100 text-sm focus:outline-none focus:border-cyan-400"></select>
-          </div>
-          <p id="reg-error" class="hidden text-xs text-rose-400"></p>
-          <button type="submit" id="btn-submit-register" class="w-full py-2.5 rounded-lg bg-gradient-to-r from-teal-400 via-cyan-500 to-sky-500 hover:from-teal-300 hover:to-sky-400 text-slate-950 font-bold text-sm transition"></button>
-        </form>
-      </div>
-    </div>
-  </div>
+        </div>
 
-  <script>
-    const USERS_KEY = 'cmatrix_users_v3';
-    const SESSION_KEY = 'cmatrix_session_v3';
-    const LANG_KEY = 'cmatrix_lang_v3';
-
-    let currentLang = localStorage.getItem(LANG_KEY) || 'mr';
-    let currentAuthTab = 'login';
-    let toastTimer = null;
-
-    const TRANSLATIONS = {
-      mr: {
-        locale: 'mr-IN',
-        login: 'लॉगिन',
-        register: 'नोंदणी',
-        logout: 'बाहेर पडा',
-        homeBadge: '🛡️ ग्रामीण व ज्येष्ठ नागरिक सायबर सुरक्षा मोहीम',
-        homeTitle: 'सायबर फसवणुकीपासून सावध राहा!',
-        homeSubtitle: 'CYBER MATRIX — निनाद पवार यांच्या वतीने सर्व नागरिकांसाठी सोपे, सुरक्षित आणि ऑफलाइन-समर्थित सायबर जनजागृती व्यासपीठ.',
-        rulesHeading: '४ सुवर्ण नियम (घरातील प्रत्येकाने लक्षात ठेवा)',
-        rule1Title: '१. पैसे येण्यासाठी PIN लागत नाही',
-        rule1Desc: 'कॅशबॅक, पेन्शन किंवा बक्षीस मिळवण्यासाठी कधीही UPI PIN टाकू नका किंवा QR कोड स्कॅन करू नका.',
-        rule2Title: '२. अज्ञात लिंक व APK उघडू नका',
-        rule2Desc: 'WhatsApp वर आलेली कोणतीही .apk फाइल किंवा "बँक KYC अपडेट" लिंकवर क्लिक करू नका.',
-        rule3Title: '३. कॉलवर स्क्रीन शेअरिंग बंद ठेवा',
-        rule3Desc: 'पोलिस, अधिकारी किंवा बँक कर्मचारी सांगून कोणीही AnyDesk सुरू करण्यास सांगत नाही.',
-        rule4Title: '४. निर्णय घेण्यापूर्वी विचारा',
-        rule4Desc: 'कोणत्याही मोठ्या व्यवहार, OTP किंवा लिंकबाबत आधी कुटुंबातील विश्वासू व्यक्तीला विचारा.',
-        goldenHeading: 'गोल्डन अवर: फसवणूक झाल्यास लगेच काय करावे?',
-        step1Title: 'पायरी १: १९३० वर कॉल करा',
-        step1Desc: 'तातडीने राष्ट्रीय सायबर क्राइम हेल्पलाइन 1930 वर कॉल करून तक्रार नोंदवा.',
-        step2Title: 'पायरी २: बँक कार्ड व UPI ब्लॉक करा',
-        step2Desc: 'संबंधित बँकेच्या अधिकृत हेल्पलाइनवर कॉल करून खाते तात्पुरते फ्रीज करा.',
-        step3Title: 'पायरी ३: पुरावे जतन करा',
-        step3Desc: 'ट्रान्झॅक्शन आयडी, मेसेज व कॉल रेकॉर्डचे स्क्रीनशॉट्स जतन ठेवा.',
-        helplineLabel: 'राष्ट्रीय सायबर क्राइम हेल्पलाइन (२४ तास मोफत)',
-        helplinePortal: 'ऑनलाइन तक्रार: cybercrime.gov.in',
-        lblEmail: 'ईमेल',
-        lblPassword: 'पासवर्ड',
-        lblFullName: 'पूर्ण नाव',
-        lblRole: 'खात्याचा प्रकार',
-        roleUser: 'वापरकर्ता (User)',
-        roleAdmin: 'अॅडमिन (Admin)',
-        btnSignIn: 'साइन इन करा',
-        btnCreateAccount: 'खाते तयार करा',
-        errInvalidCreds: 'चुकीचा ईमेल किंवा पासवर्ड.',
-        errEmailExists: 'हा ईमेल आधीच नोंदणीकृत आहे.',
-        toastLoggedIn: 'लॉगिन यशस्वी:',
-        toastRegistered: 'नोंदणी यशस्वी:',
-        toastLoggedOut: 'तुम्ही यशस्वीरित्या लॉगआउट झाला आहात.'
-      },
-      en: {
-        locale: 'en-IN',
-        login: 'Login',
-        register: 'Register',
-        logout: 'Logout',
-        homeBadge: '🛡️ Rural & Senior Citizen Cyber Safety Initiative',
-        homeTitle: 'Stay Safe from Cyber Fraud!',
-        homeSubtitle: 'CYBER MATRIX — A simple, secure, and offline-capable cyber awareness platform by Ninad Pawar for everyone.',
-        rulesHeading: '4 Golden Rules (Every Family Must Know)',
-        rule1Title: '1. No PIN Needed to Receive Money',
-        rule1Desc: 'Never enter your UPI PIN or scan a QR code to receive cashback, pension, or prize money.',
-        rule2Title: '2. Avoid Unknown Links & APKs',
-        rule2Desc: 'Never click on unknown .apk files or "Bank KYC Update" links received on WhatsApp.',
-        rule3Title: '3. Turn Off Screen Sharing on Calls',
-        rule3Desc: 'Genuine bank staff or police will never ask you to install AnyDesk or share your screen.',
-        rule4Title: '4. Think Before Acting',
-        rule4Desc: 'Always consult a trusted family member before sharing OTPs or making urgent transfers.',
-        goldenHeading: 'Golden Hour: What to Do Immediately After Fraud?',
-        step1Title: 'Step 1:
+        <button type="button" onclick="generatePassword()" data-i18n="btnGenerate" class="w-full py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-
