@@ -1,0 +1,39 @@
+<!-- Page 1: Home / Awareness -->
+<section id="page-home" class="page-section rounded-3xl border border-cyan-400/35 bg-slate-900/85 backdrop-blur-xl p-6 sm:p-8 space-y-5">
+  <span data-i18n="heroBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono border border-cyan-400/40 bg-cyan-500/10 text-cyan-200">
+    🛡️ ग्रामीण व ज्येष्ठ नागरिक सायबर सुरक्षा मोहीम
+  </span>
+  <h1 data-i18n="heroTitle" class="text-2xl sm:text-3xl font-bold text-cyan-300">
+    सायबर फसवणुकीपासून सावध राहा!
+  </h1>
+  <p data-i18n="heroDesc" class="text-slate-300 text-sm leading-relaxed">
+    CYBER MATRIX — निनाद पवार यांच्या वतीने सर्व नागरिकांसाठी सोपे, सुरक्षित आणि ऑफलाइन-समर्थित सायबर जनजागृती व्यासपीठ.
+  </p>
+
+  <h2 data-i18n="rulesHeading" class="text-lg font-mono font-bold text-cyan-300 pt-2">
+    ४ सुवर्ण नियम (घरातील प्रत्येकाने लक्षात ठेवा)
+  </h2>
+  <div class="grid sm:grid-cols-2 gap-3 text-sm">
+    <div class="rounded-2xl border border-slate-700 bg-slate-950/70 p-4">
+      <h3 data-i18n="rule1Title" class="font-bold text-cyan-200 mb-1">१. पैसा येण्यासाठी PIN लागत नाही</h3>
+      <p data-i18n="rule1Desc" class="text-slate-300 text-xs leading-relaxed">कॅशबॅक, पेन्शन किंवा बक्षीस मिळवण्यासाठी कधीही UPI PIN टाकू नका किंवा QR कोड स्कॅन करू नका.</p>
+    </div>
+    <div class="rounded-2xl border border-slate-700 bg-slate-950/70 p-4">
+      <h3 data-i18n="rule2Title" class="font-bold text-cyan-200 mb-1">२. अज्ञात लिंक व APK उघडू नका</h3>
+      <p data-i18n="rule2Desc" class="text-slate-300 text-xs leading-relaxed">WhatsApp वर आलेली कोणतीही .apk फाईल किंवा 'बँक KYC अपडेट' लिंकवर क्लिक करू नका.</p>
+    </div>
+    <div class="rounded-2xl border border-slate-700 bg-slate-950/70 p-4">
+      <h3 data-i18n="rule3Title" class="font-bold text-cyan-200 mb-1">३. कॉलवर स्क्रीन शेअरिंग बंद ठेवा</h3>
+      <p data-i18n="rule3Desc" class="text-slate-300 text-xs leading-relaxed">अनोळखी व्यक्ती किंवा 'कस्टमर केअर' सांगणाऱ्याच्या म्हणण्यावरून AnyDesk/TeamViewer अ‍ॅप डाउनलोड करू नका.</p>
+    </div>
+    <div class="rounded-2xl border border-slate-700 bg-slate-950/70 p-4">
+      <h3 data-i18n="rule4Title" class="font-bold text-cyan-200 mb-1">४. निर्णय घेण्यापूर्वी विचारा</h3>
+      <p data-i18n="rule4Desc" class="text-slate-300 text-xs leading-relaxed">कोणीही घाई करत असल्यास किंवा घाबरवत असल्यास आधी कुटुंबातील व्यक्तीशी बोला आणि पडताळणी करा.</p>
+    </div>
+  </div>
+
+  <div class="rounded-2xl border border-rose-500/40 bg-rose-950/30 p-4 text-sm text-rose-200">
+    <strong data-i18n="helplineTitle">आणीबाणी मदत (Golden Hour):</strong>
+    <span data-i18n="helplineText">फसवणूक झाल्यास तात्काळ 1930 वर कॉल करा किंवा cybercrime.gov.in वर तक्रार नोंदवा.</span>
+  </div>
+</section>
