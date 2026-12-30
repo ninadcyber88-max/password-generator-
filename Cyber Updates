@@ -1,0 +1,18 @@
+<!-- Page 3: Cyber Updates -->
+<section id="page-updates" class="page-section hidden rounded-3xl border border-cyan-400/35 bg-slate-900/85 backdrop-blur-xl p-6 sm:p-8 space-y-4">
+  <h2 data-i18n="updatesTitle" class="text-xl sm:text-2xl font-mono font-bold text-cyan-300">ताजे सायबर अपडेट्स व अलर्ट्स</h2>
+  <div class="space-y-3 text-sm">
+    <div class="rounded-2xl border border-amber-500/40 bg-amber-950/20 p-4">
+      <h3 data-i18n="upd1Title" class="font-bold text-amber-300 mb-1">बनावट KYC व APK स्कॅम अलर्ट</h3>
+      <p data-i18n="upd1Desc" class="text-slate-300 text-xs leading-relaxed">बँकेच्या नावाने आलेले कॉल किंवा WhatsApp वरील .apk फाईल डाउनलोड केल्यास फोनचा ताबा जाऊ शकतो.</p>
+    </div>
+    <div class="rounded-2xl border border-cyan-500/40 bg-cyan-950/20 p-4">
+      <h3 data-i18n="upd2Title" class="font-bold text-cyan-300 mb-1">OTP व 2FA सुरक्षितता</h3>
+      <p data-i18n="upd2Desc" class="text-slate-300 text-xs leading-relaxed">सर्व महत्त्वाच्या खात्यांवर Authenticator App आधारित 2FA सुरू ठेवा आणि कोणालाही OTP सांगू नका.</p>
+    </div>
+    <div class="rounded-2xl border border-emerald-500/40 bg-emerald-950/20 p-4">
+      <h3 data-i18n="upd3Title" class="font-bold text-emerald-300 mb-1">बँकिंग व RBI मार्गदर्शक सूचना</h3>
+      <p data-i18n="upd3Desc" class="text-slate-300 text-xs leading-relaxed">अनोळखी लिंकवर लॉगिन करण्यापूर्वी अधिकृत बँक अ‍ॅप किंवा संकेतस्थळावर खात्री करा.</p>
+    </div>
+  </div>
+</section>
