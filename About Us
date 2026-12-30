@@ -1,0 +1,45 @@
+<!-- Page 4: About Us -->
+<section id="page-about" class="page-section hidden rounded-3xl border border-cyan-400/35 bg-slate-900/85 backdrop-blur-xl p-6 sm:p-8 space-y-6">
+  <div class="text-center space-y-2">
+    <span data-i18n="aboutBadge" class="inline-block px-3 py-1 rounded-full text-xs font-mono border border-cyan-400/40 bg-cyan-500/10 text-cyan-300">
+      C | MATRIX सायबर सुरक्षा उपक्रम
+    </span>
+    <h2 data-i18n="aboutTitle" class="text-2xl sm:text-3xl font-bold text-white">आमच्याबद्दल (About Us)</h2>
+    <p data-i18n="aboutMission" class="text-slate-300 text-sm max-w-2xl mx-auto leading-relaxed">
+      ग्रामीण, शहरी आणि ज्येष्ठ नागरिकांना सायबर फसवणुकीपासून सुरक्षित ठेवण्यासाठी सोपी, स्थानिक भाषेतील माहिती आणि सुरक्षित ऑफलाइन टूल्स उपलब्ध करून देणे हे आमचे ध्येय आहे.
+    </p>
+  </div>
+
+  <!-- Founder Card with Professional Cyber Security SVG Shield Logo -->
+  <div class="rounded-2xl border border-cyan-500/30 bg-slate-950/80 p-5 sm:p-6 flex flex-col sm:flex-row items-center gap-5">
+    <div class="w-20 h-20 shrink-0 rounded-2xl bg-slate-950 border border-cyan-400/50 shadow-[0_0_25px_rgba(34,211,238,0.28)] flex items-center justify-center p-2">
+      <svg viewBox="0 0 64 64" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cyber Security Shield Logo">
+        <defs>
+          <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#22d3ee"/>
+            <stop offset="50%" stop-color="#06b6d4"/>
+            <stop offset="100%" stop-color="#2dd4bf"/>
+          </linearGradient>
+        </defs>
+        <path d="M32 5L10 14v16c0 14.5 9.4 25.4 22 29 12.6-3.6 22-14.5 22-29V14L32 5z" fill="#0f172a" stroke="url(#shieldGrad)" stroke-width="2.5"/>
+        <path d="M32 12L16 18.5v11.5c0 10.6 6.8 18.7 16 21.6 9.2-2.9 16-11 16-21.6V18.5L32 12z" fill="none" stroke="rgba(34,211,238,0.35)" stroke-width="1.2" stroke-dasharray="3 2"/>
+        <path d="M25 29v-4a7 7 0 0 1 14 0v4" fill="none" stroke="#22d3ee" stroke-width="2.4" stroke-linecap="round"/>
+        <rect x="22" y="29" width="20" height="14" rx="3" fill="rgba(6,182,212,0.18)" stroke="url(#shieldGrad)" stroke-width="2"/>
+        <circle cx="32" cy="35" r="2.2" fill="#2dd4bf"/>
+        <line x1="32" y1="37" x2="32" y2="40" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="19" cy="24" r="1.5" fill="#22d3ee"/>
+        <circle cx="45" cy="24" r="1.5" fill="#22d3ee"/>
+      </svg>
+    </div>
+    <div class="text-center sm:text-left space-y-1.5">
+      <h3 data-i18n="founderName" class="text-lg sm:text-xl font-bold text-cyan-300">निनाद पवार (Ninad Pawar)</h3>
+      <p data-i18n="founderRole" class="text-xs sm:text-sm font-mono text-amber-300">संस्थापक व संचालक — C | MATRIX</p>
+      <div class="inline-block px-3 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 shadow-[0_0_12px_rgba(16,185,129,0.2)]">
+        <span data-i18n="founderCert">Certified Cyber Security, SOC, Digital Forensic Specialist</span>
+      </div>
+      <p data-i18n="founderBio" class="text-slate-300 text-xs sm:text-sm leading-relaxed pt-1">
+        सायबर सुरक्षा जनजागृती, पासवर्ड हायजीन आणि सुरक्षित डिजिटल सवयी सर्वसामान्यांपर्यंत पोहोचवण्यासाठी समर्पित.
+      </p>
+    </div>
+  </div>
+</section>
