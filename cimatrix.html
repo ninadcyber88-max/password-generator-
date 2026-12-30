@@ -67,6 +67,11 @@
             font-size: 14px;
             color: #cbd5e1;
         }
+        .input-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
         input, select {
             width: 100%;
             padding: 11px 14px;
@@ -76,6 +81,27 @@
             color: #f8fafc;
             font-size: 15px;
             outline: none;
+        }
+        .input-wrap input {
+            padding-right: 46px;
+        }
+        .toggle-btn {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: auto;
+            margin: 0;
+            padding: 4px 10px;
+            background: transparent;
+            color: #94a3b8;
+            font-size: 16px;
+            line-height: 1;
+            border-radius: 6px;
+        }
+        .toggle-btn:hover {
+            background: rgba(56, 189, 248, 0.12);
+            color: #38bdf8;
         }
         input:focus, select:focus {
             border-color: #38bdf8;
@@ -158,7 +184,10 @@
 
     <div class="form-group">
         <label for="secretKey">तुमचा गुप्त शब्द / फॉर्म्युला (Secret Key)</label>
-        <input type="password" id="secretKey" placeholder="उदा. MySecret@Key" required>
+        <div class="input-wrap">
+            <input type="password" id="secretKey" placeholder="उदा. MySecret@Key" required>
+            <button type="button" class="toggle-btn" id="toggleSecret" onclick="toggleSecretVisibility()" aria-label="Show or hide secret key" title="Show / Hide">👁️</button>
+        </div>
     </div>
 
     <div class="form-group">
@@ -199,11 +228,11 @@
         </select>
     </div>
 
-    <button onclick="generatePassword()">पासवर्ड तयार करा (Generate)</button>
+    <button type="button" onclick="generatePassword()">पासवर्ड तयार करा (Generate)</button>
 
     <div class="output-box" id="outputBox">
         <div class="password-display" id="passwordResult"></div>
-        <button class="copy-btn" onclick="copyPassword()" id="copyBtn">कॉपी करा (Copy)</button>
+        <button type="button" class="copy-btn" onclick="copyPassword()" id="copyBtn">कॉपी करा (Copy)</button>
     </div>
 
     <p class="note">
@@ -216,6 +245,14 @@
     const now = new Date();
     document.getElementById('month').value = String(now.getMonth() + 1).padStart(2, '0');
     document.getElementById('year').value = now.getFullYear();
+
+    function toggleSecretVisibility() {
+        const input = document.getElementById('secretKey');
+        const btn = document.getElementById('toggleSecret');
+        const isHidden = input.type === 'password';
+        input.type = isHidden ? 'text' : 'password';
+        btn.innerText = isHidden ? '🙈' : '👁️';
+    }
 
     async function generatePassword() {
         const secret = document.getElementById('secretKey').value.trim();
@@ -266,11 +303,22 @@
 
     function copyPassword() {
         const pw = document.getElementById('passwordResult').innerText;
-        navigator.clipboard.writeText(pw).then(() => {
-            const btn = document.getElementById('copyBtn');
+        const btn = document.getElementById('copyBtn');
+        const onCopied = () => {
             btn.innerText = 'कॉपी झाले! ✅';
             setTimeout(() => { btn.innerText = 'कॉपी करा (Copy)'; }, 2000);
-        });
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(pw).then(onCopied);
+        } else {
+            const ta = document.createElement('textarea');
+            ta.value = pw;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            onCopied();
+        }
     }
 </script>
 
