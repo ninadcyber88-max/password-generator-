@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CYBER MATRIX - Ninad Password Guard</title>
+  <style>
+    :root {
+      --bg: #071324;
+      --panel: #0d1f38;
+      --panel-soft: #12294a;
+      --border: #234572;
+      --text: #eef6ff;
+      --muted: #9bb4d3;
+      --accent: #38bdf8;
+      --warn-bg: #2b1d0e;
+      --warn-border: #d97706;
+      --warn-text: #fde68a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Noto Sans Devanagari", sans-serif;
+      background: radial-gradient(circle at top, #0e284a 0%, var(--bg) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand h1 {
+      font-size: 1.6rem;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+    }
+
+    .brand p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .header-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .datetime-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    button:hover,
+    button.active {
+      background: var(--accent);
+      color: #04101f;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 0 28px;
+    }
+
+    .hero {
+      background: linear-gradient(180deg, rgba(18, 41, 74, 0.85), rgba(13, 31, 56, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+
+    .hero h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .hero .subtitle {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .rule-card {
+      background: var(--panel-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .rule-card h4 {
+      color: var(--accent);
+      margin-bottom: 8px;
+      font-size: 1.02rem;
+    }
+
+    .rule-card p {
+      color: var(--text);
+      font-size: 0.94rem;
+    }
+
+    .golden-hour {
+      margin-top: 22px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 640px) {
+      .header-right {
+        align-items: flex-start;
+      }
+      .hero h2 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>CYBER MATRIX</h1>
+        <p id="brand-sub">CYBER MATRIX By Ninad Pawar</p>
+      </div>
+
+      <div class="header-right">
+        <div class="datetime-box" aria-live="polite">
+          <span>🕒 <span id="live-time">--:--:-- --</span></span>
+          <span>📅 <span id="live-date">-- -- ----</span></span>
+        </div>
+
+        <div class="controls">
+          <button type="button" class="lang-btn active" data-lang="mr">मराठी</button>
+          <button type="button" class="lang-btn" data-lang="en">English</button>
+          <button type="button" class="lang-btn" data-lang="hi">हिंदी</button>
+          <button type="button" id="login-btn">लॉगिन</button>
+          <button type="button" id="signup-btn">नोंदणी</button>
+        </div>
+      </div>
+    </header>
+
+    <nav>
+      <button type="button" id="nav-home">मुख्य / जनजागृती</button>
+      <button type="button" id="nav-tool">पासवर्ड टूल</button>
+      <button type="button" id="nav-updates">सायबर अपडेट्स</button>
+      <button type="button" id="nav-about">आमच्याबद्दल</button>
+    </nav>
+
+    <main class="hero">
+      <div class="badge" id="badge-text">🛡️ ग्रामीण व ज्येष्ठ नागरिक सायबर सुरक्षा मोहीम</div>
+      <h2 id="hero-title">सायबर फसवणुकीपासून सावध राहा!</h2>
+      <p class="subtitle" id="hero-subtitle">
+        CYBER MATRIX — निनाद पवार यांच्या वतीने सर्व नागरिकांसाठी सोपे, सुरक्षित आणि ऑफलाइन-समर्थित सायबर जनजागृती व्यासपीठ.
+      </p>
+
+      <h3 id="rules-heading">४ सुवर्ण नियम (घरातील प्रत्येकाने लक्षात ठेवा)</h3>
+
+      <div class="rules-grid">
+        <article class="rule-card">
+          <h4 id="r1-title">१. पैसा येण्यासाठी PIN लागत नाही</h4>
+          <p id="r1-body">कॅशबॅक, पेन्शन किंवा बक्षीस मिळवण्यासाठी कधीही UPI PIN टाकू नका किंवा QR कोड स्कॅन करू नका.</p>
+        </article>
+
+        <article class="rule-card">
+          <h4 id="r2-title">२. अज्ञात लिंक व APK उघडू नका</h4>
+          <p id="r2-body">WhatsApp वर आलेली कोणतीही .apk फाइल किंवा 'बँक KYC अपडेट' लिंकवर क्लिक करू नका.</p>
+        </article>
+
+        <article class="rule-card">
+          <h4 id="r3-title">३. कॉलवर स्क्रीन शेअरिंग बंद ठेवा</h4>
+          <p id="r3-body">अनोळखी व्यक्ती किंवा 'कस्टमर केअर' सांगणाऱ्याच्या म्हणण्यावरून AnyDesk/TeamViewer अ‍ॅप डाउनलोड करू नका.</p>
+        </article>
+
+        <article class="rule-card">
+          <h4 id="r4-title">४. निर्णय घेण्यापूर्वी विचारा</h4>
+          <p id="r4-body">कोणीही घाई करत असल्यास किंवा घाबरवत असल्यास आधी कुटुंबातील व्यक्तीशी बोला आणि पडताळणी करा.</p>
+        </article>
+      </div>
+
+      <div class="golden-hour" id="golden-hour">
+        <strong>गोल्डन अवर (फसवणूक झाल्यास लगेच काय करावे?):</strong> फसवणूक झाल्यास तात्काळ <strong>1930</strong> वर कॉल करा किंवा <strong>cybercrime.gov.in</strong> वर तक्रार नोंदवा.
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // 1. Live Clock & Date (IST / Local)
+    function updateClock() {
+      const now = new Date();
+      const lang = document.documentElement.lang || "mr";
+      const locale = lang === "en" ? "en-IN" : lang === "hi" ? "hi-IN" : "mr-IN";
+
+      const timeEl = document.getElementById("live-time");
+      const dateEl = document.getElementById("live-date");
+
+      if (timeEl) {
+        timeEl.textContent = now.toLocaleTimeString(locale, {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true
+        });
+      }
+
+      if (dateEl) {
+        dateEl.textContent = now.toLocaleDateString(locale, {
+          day: "2-digit",
+          month: "short",
+          year: "numeric"
+        });
+      }
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // 2. Language Switcher
+    const translations = {
+      mr: {
+        brandSub: "CYBER MATRIX By Ninad Pawar",
+        login: "लॉगिन",
+        signup: "नोंदणी",
+        navHome: "मुख्य / जनजागृती",
+        navTool: "पासवर्ड टूल",
+        navUpdates: "सायबर अपडेट्स",
+        navAbout: "आमच्याबद्दल",
+        badge: "🛡️ ग्रामीण व ज्येष्ठ नागरिक सायबर सुरक्षा मोहीम",
+        title: "सायबर फसवणुकीपासून सावध राहा!",
+        subtitle: "CYBER MATRIX — निनाद पवार यांच्या वतीने सर्व नागरिकांसाठी सोपे, सुरक्षित आणि ऑफलाइन-समर्थित सायबर जनजागृती व्यासपीठ.",
+        rulesHeading: "४ सुवर्ण नियम (घरातील प्रत्येकाने लक्षात ठेवा)",
+        r1Title: "१. पैसा येण्यासाठी PIN लागत नाही",
+        r1Body: "कॅशबॅक, पेन्शन किंवा बक्षीस मिळवण्यासाठी कधीही UPI PIN टाकू नका किंवा QR कोड स्कॅन करू नका.",
+        r2Title: "२. अज्ञात लिंक व APK उघडू नका",
+        r2Body: "WhatsApp वर आलेली कोणतीही .apk फाइल किंवा 'बँक KYC अपडेट' लिंकवर क्लिक करू नका.",
+        r3Title: "३. कॉलवर स्क्रीन शेअरिंग बंद ठेवा",
+        r3Body: "अनोळखी व्यक्ती किंवा 'कस्टमर केअर' सांगणाऱ्याच्या म्हणण्यावरून AnyDesk/TeamViewer अ‍ॅप डाउनलोड करू नका.",
+        r4Title: "४. निर्णय घेण्यापूर्वी विचारा",
+        r4Body: "कोणीही घाई करत असल्यास किंवा घाबरवत असल्यास आधी कुटुंबातील व्यक्तीशी बोला आणि पडताळणी करा.",
+        golden: "<strong>गोल्डन अवर (फसवणूक झाल्यास लगेच काय करावे?):</strong> फसवणूक झाल्यास तात्काळ <strong>1930</strong> वर कॉल करा किंवा <strong>cybercrime.gov.in</strong> वर तक्रार नोंदवा."
+      },
+      en: {
+        brandSub: "CYBER MATRIX By Ninad Pawar",
+        login: "Login",
+        signup: "Sign Up",
+        navHome: "Home / Awareness",
+        navTool: "Password Tool",
+        navUpdates: "Cyber Updates",
+        navAbout: "About Us",
+        badge: "🛡️ Rural & Senior Citizen Cyber Safety Campaign",
+        title: "Stay Alert Against Cyber Fraud!",
+        subtitle: "CYBER MATRIX — A simple, safe, offline-ready cyber awareness platform by Ninad Pawar.",
+        rulesHeading: "4 Golden Rules (Everyone at home must remember)",
+        r1Title: "1. No PIN Needed to Receive Money",
+        r1Body: "Never enter your UPI PIN or scan a QR code to receive cashback, pension, or rewards.",
+        r2Title: "2. Do Not Open Unknown Links or APKs",
+        r2Body: "Do not click suspicious .apk files or 'Bank KYC Update' links on WhatsApp.",
+        r3Title: "3. Keep Screen Sharing Off on Calls",
+        r3Body: "Do not install AnyDesk or TeamViewer on instructions from strangers or fake customer care.",
+        r4Title: "4. Think Before You Act",
+        r4Body: "If someone creates panic or urgency, pause and verify with a family member first.",
+        golden: "<strong>Golden Hour:</strong> If defrauded, immediately call <strong>1930</strong> or report at <strong>cybercrime.gov.in</strong>."
+      },
+      hi: {
+        brandSub: "CYBER MATRIX By Ninad Pawar",
+        login: "लॉगिन",
+        signup: "पंजीकरण",
+        navHome: "होम / जागरूकता",
+        navTool: "पासवर्ड टूल",
+        navUpdates: "साइबर अपडेट्स",
+        navAbout: "हमारे बारे में",
+        badge: "🛡️ ग्रामीण व वरिष्ठ नागरिक साइबर सुरक्षा अभियान",
+        title: "साइबर धोखाधड़ी से सावधान रहें!",
+        subtitle: "CYBER MATRIX — निनाद पवार द्वारा नागरिकों के लिए सरल और सुरक्षित साइबर जागरूकता मंच।",
+        rulesHeading: "4 स्वर्णिम नियम (घर के हर सदस्य को याद रखें)",
+        r1Title: "1. पैसे आने के लिए PIN नहीं लगता",
+        r1Body: "कैशबैक, पेंशन या इनाम पाने के लिए कभी UPI PIN न डालें या QR कोड स्कैन न करें।",
+        r2Title: "2. अज्ञात लिंक और APK न खोलें",
+        r2Body: "WhatsApp पर आई किसी .apk फ़ाइल या 'बैंक KYC अपडेट' लिंक पर क्लिक न करें।",
+        r3Title: "3. कॉल पर स्क्रीन शेयरिंग बंद रखें",
+        r3Body: "अजनबी या फर्जी कस्टमर केयर के कहने पर AnyDesk/TeamViewer डाउनलोड न करें।",
+        r4Title: "4. फैसला लेने से पहले सोचें",
+        r4Body: "यदि कोई जल्दबाजी या डर दिखाए, तो पहले परिवार से बात करें और पुष्टि करें।",
+        golden: "<strong>गोल्डन आवर:</strong> धोखाधड़ी होने पर तुरंत <strong>1930</strong> पर कॉल करें या <strong>cybercrime.gov.in</strong> पर शिकायत दर्ज करें।"
+      }
+    };
+
+    function setLanguage(lang) {
+      const t = translations[lang] || translations.mr;
+      document.documentElement.lang = lang;
+
+      document.getElementById("brand-sub").textContent = t.brandSub;
+      document.getElementById("login-btn").textContent = t.login;
+      document.getElementById("signup-btn").textContent = t.signup;
+      document.getElementById("nav-home").textContent = t.navHome;
+      document.getElementById("nav-tool").textContent = t.navTool;
+      document.getElementById("nav-updates").textContent = t.navUpdates;
+      document.getElementById("nav-about").textContent = t.navAbout;
+      document.getElementById("badge-text").textContent = t.badge;
+      document.getElementById("hero-title").textContent = t.title;
+      document.getElementById("hero-subtitle").textContent = t.subtitle;
+      document.getElementById("rules-heading").textContent = t.rulesHeading;
+      document.getElementById("r1-title").textContent = t.r1Title;
+      document.getElementById("r1-body").textContent = t.r1Body;
+      document.getElementById("r2-title").textContent = t.r2Title;
+      document.getElementById("r2-body").textContent = t.r2Body;
+      document.getElementById("r3-title").textContent = t.r3Title;
+      document.getElementById("r3-body").textContent = t.r3Body;
+      document.getElementById("r4-title").textContent = t.r4Title;
+      document.getElementById("r4-body").textContent = t.r4Body;
+      document.getElementById("golden-hour").innerHTML = t.golden;
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+
+      updateClock();
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+    });
+  </script>
+</body>
+</html>
