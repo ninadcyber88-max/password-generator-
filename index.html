@@ -140,7 +140,7 @@
     <!-- Page 2: Offline Password Tool -->
     <section id="page-tool" class="page-section hidden rounded-3xl border border-cyan-400/35 bg-slate-900/85 backdrop-blur-xl p-6 sm:p-8 space-y-5">
       <div>
-        <h2 data-i18n="toolTitle" class="text-xl sm:text-2xl font-mono font-bold text-cyan-300">ऑफलाइन पासवर्ड जनरेटर (SHA-256)</h2>
+        <h2 data-i18n="toolTitle" class="text-xl sm:text-2xl font-mono font-bold text-cyan-300">ऑफलाइन पासवर्ड जनरेटर</h2>
         <p data-i18n="toolSub" class="text-xs text-slate-400 mt-1">100% Offline • डेटा कुठेही सेव्ह किंवा अपलोड होत नाही.</p>
       </div>
 
@@ -156,6 +156,8 @@
         <div>
           <label for="siteName" data-i18n="labelSite" class="block text-sm text-slate-300 mb-1.5">अकाउंट / वेबसाईट नाव (ऐच्छिक)</label>
           <input id="siteName" type="text" placeholder="उदा. Gmail, Bank, Server" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm font-mono focus:border-cyan-400 outline-none" />
+          <button type="button" id="toggleSecret2" onclick="toggleSecretVisibility()" aria-label="Show or hide" class="absolute right-3 text-lg text-slate-400 hover:text-cyan-300">👁️</button>
+        </div>
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
