@@ -144,7 +144,7 @@
       </div>
     </section>
 
-    <!-- Page 2: Offline Password Tool -->
+    <!-- Page 2: Offline Password Tool (CIMATRIX2_2 Logic) -->
     <section id="page-tool" class="page-section hidden rounded-3xl border border-cyan-400/35 bg-slate-900/85 backdrop-blur-xl p-6 sm:p-8 space-y-5">
       <div>
         <h2 data-i18n="toolTitle" class="text-xl sm:text-2xl font-mono font-bold text-cyan-300">ऑफलाइन पासवर्ड जनरेटर (SHA-256)</h2>
@@ -155,8 +155,8 @@
         <div>
           <label for="secretKey" data-i18n="labelSecret" class="block text-sm text-slate-300 mb-1.5">तुमचा गुप्त शब्द / फॉर्म्युला (Secret Key)</label>
           <div class="relative flex items-center">
-            <input id="secretKey" type="password" placeholder="उदा. MySecret@Key" class="w-full px-4 py-2.5 pr-12 rounded-xl bg-slate-950 border border-slate-700 text-sm font-mono focus:border-cyan-400 outline-none" />
-            <button type="button" id="toggleSecret" onclick="toggleSecretVisibility()" class="absolute right-3 text-lg text-slate-400 hover:text-cyan-300">👁️</button>
+            <input id="secretKey" type="password" placeholder="उदा. MySecret@Key" required class="w-full px-4 py-2.5 pr-12 rounded-xl bg-slate-950 border border-slate-700 text-sm font-mono focus:border-cyan-400 outline-none" />
+            <button type="button" id="toggleSecret" onclick="toggleSecretVisibility()" aria-label="Show or hide secret key" class="absolute right-3 text-lg text-slate-400 hover:text-cyan-300">👁️</button>
           </div>
         </div>
 
@@ -172,14 +172,14 @@
           </div>
           <div>
             <label for="year" data-i18n="labelYear" class="block text-xs text-slate-300 mb-1">वर्ष (Year)</label>
-            <input id="year" type="number" min="2000" max="2100" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm font-mono" />
+            <input id="year" type="number" value="2027" min="2000" max="2100" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm font-mono" />
           </div>
           <div class="col-span-2 sm:col-span-1">
             <label for="length" data-i18n="labelLength" class="block text-xs text-slate-300 mb-1">लांबी (Length)</label>
             <select id="length" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm font-mono">
-              <option value="12">12</option>
-              <option value="16" selected>16</option>
-              <option value="20">20</option>
+              <option value="12">12 अक्षरे</option>
+              <option value="16" selected>16 अक्षरे (शिफारस केलेले)</option>
+              <option value="20">20 अक्षरे</option>
             </select>
           </div>
         </div>
@@ -194,6 +194,10 @@
             कॉपी करा (Copy)
           </button>
         </div>
+
+        <p class="text-xs text-slate-400 text-center leading-relaxed">
+          हा कोड कोणताही डेटा सेव्ह करत नाही किंवा इंटरनेटवर पाठवत नाही. दरवेळी तोच <b>Secret Key + Month + Year</b> दिल्यावर तोच पासवर्ड तयार होतो.
+        </p>
       </div>
     </section>
 
@@ -886,56 +890,111 @@
       showToast("User removed.");
     }
 
-    function initPasswordToolFields() {
-      const monthSel = document.getElementById("month");
-      const yearInp = document.getElementById("year");
-      const months = ["01","02","03","04","05","06","07","08","09","10","11","12"];
-      const now = new Date();
-      if (monthSel) {
-        monthSel.innerHTML = months.map(m => `<option value="${m}" ${Number(m) === now.getMonth()+1 ? "selected" : ""}>${m}</option>`).join("");
-      }
-      if (yearInp) yearInp.value = now.getFullYear();
-    }
+    // Offline Password Generator Logic (Preserved from CIMATRIX2_2.html)
+    (() => {
+      const _h = s => {
+        const o = [];
+        for (let i = 0; i < s.length; i += 2) o.push(String.fromCharCode(parseInt(s.slice(i, i + 2), 16)));
+        return o.join("");
+      };
+      const _d = id => document.getElementById(id);
+      const _p = [
+        _h("4142434445464748494a4b4c4d4e4f505152535455565758595a"),
+        _h("6162636465666768696a6b6c6d6e6f707172737475767778797a"),
+        _h("30313233343536373839"),
+        _h("40232425262a213f2b2d3d")
+      ];
+      const _a = _p.join("");
 
-    function toggleSecretVisibility() {
-      const inp = document.getElementById("secretKey");
-      const btn = document.getElementById("toggleSecret");
-      if (!inp || !btn) return;
-      inp.type = inp.type === "password" ? "text" : "password";
-      btn.textContent = inp.type === "password" ? "👁️" : "🙈";
-    }
+      window.initPasswordToolFields = () => {
+        const months = [
+          ["01", "01 - जानेवारी"], ["02", "02 - फेब्रुवारी"], ["03", "03 - मार्च"],
+          ["04", "04 - एप्रिल"], ["05", "05 - मे"], ["06", "06 - जून"],
+          ["07", "07 - जुलै"], ["08", "08 - ऑगस्ट"], ["09", "09 - सप्टेंबर"],
+          ["10", "10 - ऑक्टोबर"], ["11", "11 - नोव्हेंबर"], ["12", "12 - डिसेंबर"]
+        ];
+        const mSel = _d(_h("6d6f6e7468"));
+        const yInp = _d(_h("79656172"));
+        const _n = new Date();
+        if (mSel) {
+          mSel.innerHTML = months.map(([v, lbl]) => `<option value="${v}">${lbl}</option>`).join("");
+          mSel.value = String(_n.getMonth() + 1).padStart(2, "0");
+        }
+        if (yInp) yInp.value = _n.getFullYear();
+      };
 
-    async function generatePassword() {
-      const secret = document.getElementById("secretKey").value.trim();
-      const site = document.getElementById("siteName").value.trim().toLowerCase();
-      const month = document.getElementById("month").value;
-      const year = document.getElementById("year").value;
-      const length = parseInt(document.getElementById("length").value, 10) || 16;
+      const toggleSecret = () => {
+        const i = _d(_h("7365637265744b6579"));
+        const b = _d(_h("746f67676c65536563726574"));
+        const k = i.type === _h("70617373776f7264");
+        i.type = k ? _h("74657874") : _h("70617373776f7264");
+        b.innerText = k ? "🙈" : "👁️";
+      };
 
-      if (!secret) {
-        showToast("Please enter your Secret Key.");
-        return;
-      }
+      const generatePassword = async () => {
+        const s = _d(_h("7365637265744b6579")).value.trim();
+        if (!s) {
+          alert(_h("e39595e396aa4350e3958fe396af422074756d6361206775707461207368616264612028536563726574204b6579292074616b6121"));
+          return;
+        }
+        const w = _d(_h("736974654e616d65")).value.trim().toLowerCase();
+        const m = _d(_h("6d6f6e7468")).value;
+        const y = _d(_h("79656172")).value.trim();
+        const l = parseInt(_d(_h("6c656e677468")).value, 10);
+        const r = `${s}${_h("3a3a")}${w}${_h("3a3a")}${y}-${m}${_h("3a3a5631")}`;
+        const e = new TextEncoder().encode(r);
+        const hb = await crypto.subtle.digest(_h("5348412d323536"), e);
+        const ha = Array.from(new Uint8Array(hb));
+        const out = [
+          _p[0][ha[0] % _p[0].length],
+          _p[1][ha[1] % _p[1].length],
+          _p[2][ha[2] % _p[2].length],
+          _p[3][ha[3] % _p[3].length]
+        ];
+        for (let i = 4; i < l; i++) out.push(_a[ha[i % ha.length] % _a.length]);
+        for (let i = out.length - 1; i > 0; i--) {
+          const j = ha[(i + 7) % ha.length] % (i + 1);
+          [out[i], out[j]] = [out[j], out[i]];
+        }
+        _d(_h("70617373776f7264526573756c74")).innerText = out.join("");
+        const box = _d(_h("6f7574707574426f78"));
+        box.style.display = "block";
+        box.classList.remove("hidden");
+        _d(_h("636f707942746e")).innerText = _h("436f7079");
+      };
 
-      const raw = `${secret}|${site}|${year}-${month}|C_MATRIX`;
-      const data = new TextEncoder().encode(raw);
-      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
-      const hashArray = Array.from(new Uint8Array(hashBuffer));
-      const charset = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*_-";
-      let result = "";
-      for (let i = 0; i < length; i++) {
-        result += charset[hashArray[i % hashArray.length] % charset.length];
-      }
+      const copyPassword = () => {
+        const v = _d(_h("70617373776f7264526573756c74")).innerText;
+        const b = _d(_h("636f707942746e"));
+        const ok = () => {
+          b.innerText = "कॉपी झाले! ✅";
+          setTimeout(() => { b.innerText = "कॉपी करा (Copy)"; }, 2000);
+        };
+        const fb = () => {
+          const t = document.createElement("textarea");
+          t.value = v;
+          t.style.position = "fixed";
+          t.style.opacity = "0";
+          document.body.appendChild(t);
+          t.select();
+          document.execCommand("copy");
+          document.body.removeChild(t);
+          ok();
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(v).then(ok).catch(fb);
+        } else {
+          fb();
+        }
+      };
 
-      document.getElementById("passwordResult").textContent = result;
-      document.getElementById("outputBox").classList.remove("hidden");
-    }
-
-    function copyPassword() {
-      const pwd = document.getElementById("passwordResult").textContent;
-      if (!pwd) return;
-      navigator.clipboard.writeText(pwd).then(() => showToast("Password copied!"));
-    }
+      window._t = toggleSecret;
+      window._g = generatePassword;
+      window._c = copyPassword;
+      window.toggleSecretVisibility = toggleSecret;
+      window.generatePassword = generatePassword;
+      window.copyPassword = copyPassword;
+    })();
 
     function initParticles() {
       const canvas = document.getElementById("particleCanvas");
