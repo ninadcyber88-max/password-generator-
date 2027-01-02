@@ -301,10 +301,25 @@
         <h3 id="authModalTitle" class="text-lg font-bold text-cyan-300">लॉगिन</h3>
         <button type="button" onclick="closeAuthModal()" class="text-slate-400 hover:text-white text-lg">✕</button>
       </div>
-      <div class="space-y-3 text-sm">
-        <input id="authEmail" type="email" placeholder="Email" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 font-mono outline-none focus:border-cyan-400" />
-        <input id="authPassword" type="password" placeholder="Password" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 font-mono outline-none focus:border-cyan-400" />
-        <button type="button" onclick="closeAuthModal()" class="w-full py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold">OK</button>
+
+      <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-3 text-sm">
+        <div id="authNameWrap" class="hidden">
+          <input id="authName" type="text" placeholder="पूर्ण नाव (Full Name)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 outline-none focus:border-cyan-400" />
+        </div>
+        <input id="authEmail" type="email" required placeholder="Email (उदा. name@gmail.com)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 font-mono outline-none focus:border-cyan-400" />
+        <input id="authPassword" type="password" required minlength="4" placeholder="Password" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 font-mono outline-none focus:border-cyan-400" />
+
+        <p id="authError" class="hidden text-xs text-rose-400 font-semibold"></p>
+
+        <button id="authSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold transition">
+          लॉगिन करा
+        </button>
+      </form>
+
+      <div class="text-center text-xs text-slate-400">
+        <button id="authSwitchBtn" type="button" onclick="toggleAuthMode()" class="text-cyan-300 hover:underline">
+          नवीन खाते तयार करायचे? नोंदणी करा
+        </button>
       </div>
     </div>
   </div>
@@ -356,19 +371,161 @@
     }
     navigateTo('home');
 
-    // 3. Auth Modal
-    function openAuthModal(mode) {
+    // 3. Working Auth Modal (localStorage based)
+    const ADMIN_EMAIL = 'ninadcyber88@gmail.com';
+    const USERS_KEY = 'cm_users_v1';
+    const SESSION_KEY = 'cm_session_v1';
+    let currentAuthMode = 'login';
+
+    function getUsers() {
+      try {
+        return JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function saveUsers(users) {
+      localStorage.setItem(USERS_KEY, JSON.stringify(users));
+    }
+
+    function getSession() {
+      try {
+        return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+      } catch {
+        return null;
+      }
+    }
+
+    function openAuthModal(mode = 'login') {
+      currentAuthMode = mode;
       const modal = document.getElementById('authModal');
       const title = document.getElementById('authModalTitle');
-      title.textContent = mode === 'register' ? 'नोंदणी / Register' : 'लॉगिन / Login';
+      const nameWrap = document.getElementById('authNameWrap');
+      const submitBtn = document.getElementById('authSubmitBtn');
+      const switchBtn = document.getElementById('authSwitchBtn');
+      const err = document.getElementById('authError');
+
+      err.classList.add('hidden');
+      err.textContent = '';
+
+      if (mode === 'register') {
+        title.textContent = 'नोंदणी / Register';
+        nameWrap.classList.remove('hidden');
+        submitBtn.textContent = 'नोंदणी करा (Register)';
+        switchBtn.textContent = 'आधीच खाते आहे? लॉगिन करा';
+      } else {
+        title.textContent = 'लॉगिन / Login';
+        nameWrap.classList.add('hidden');
+        submitBtn.textContent = 'लॉगिन करा (Login)';
+        switchBtn.textContent = 'नवीन खाते तयार करायचे? नोंदणी करा';
+      }
+
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
+
+    function toggleAuthMode() {
+      openAuthMode(currentAuthMode === 'login' ? 'register' : 'login');
+    }
+
     function closeAuthModal() {
       const modal = document.getElementById('authModal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
+
+    function showAuthError(msg) {
+      const err = document.getElementById('authError');
+      err.textContent = msg;
+      err.classList.remove('hidden');
+    }
+
+    async function hashPass(text) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      const name = (document.getElementById('authName').value || '').trim();
+      const email = (document.getElementById('authEmail').value || '').trim().toLowerCase();
+      const password = document.getElementById('authPassword').value || '';
+
+      if (!email || password.length < 4) {
+        showAuthError('योग्य Email आणि किमान 4 अक्षरांचा Password टाका.');
+        return;
+      }
+
+      const users = getUsers();
+      const passHash = await hashPass(password);
+
+      if (currentAuthMode === 'register') {
+        if (users.some(u => u.email === email)) {
+          showAuthError('हा Email आधीच नोंदणीकृत आहे. कृपया लॉगिन करा.');
+          return;
+        }
+        const role = email === ADMIN_EMAIL ? 'admin' : 'user';
+        const newUser = {
+          name: name || email.split('@')[0],
+          email,
+          passHash,
+          role,
+          createdAt: new Date().toISOString()
+        };
+        users.push(newUser);
+        saveUsers(users);
+        localStorage.setItem(SESSION_KEY, JSON.stringify({ name: newUser.name, email: newUser.email, role: newUser.role }));
+      } else {
+        const user = users.find(u => u.email === email && u.passHash === passHash);
+        if (!user) {
+          showAuthError('Email किंवा Password चुकीचा आहे (किंवा आधी नोंदणी करा).');
+          return;
+        }
+        localStorage.setItem(SESSION_KEY, JSON.stringify({ name: user.name, email: user.email, role: user.role }));
+      }
+
+      document.getElementById('authForm').reset();
+      closeAuthModal();
+      renderAuthUI();
+    }
+
+    function logoutUser() {
+      localStorage.removeItem(SESSION_KEY);
+      renderAuthUI();
+      navigateTo('home');
+    }
+
+    function renderAuthUI() {
+      const session = getSession();
+      const authControls = document.getElementById('authControls');
+      const adminNav = document.getElementById('nav-admin');
+
+      if (session) {
+        authControls.innerHTML = `
+          <span class="px-2.5 py-1 rounded-xl border border-emerald-400/40 bg-emerald-500/10 text-emerald-300 text-xs font-mono">
+            ${session.name} ${session.role === 'admin' ? '(Admin)' : ''}
+          </span>
+          <button type="button" onclick="logoutUser()" class="px-3 py-1 rounded-xl border border-rose-400/40 bg-slate-900 hover:bg-rose-950 text-rose-300 text-xs font-semibold transition">
+            लॉगआउट
+          </button>
+        `;
+        if (session.role === 'admin') {
+          adminNav.classList.remove('hidden');
+        } else {
+          adminNav.classList.add('hidden');
+        }
+      } else {
+        authControls.innerHTML = `
+          <button type="button" onclick="openAuthModal('login')" data-i18n="btnLogin" class="px-3 py-1 rounded-xl border border-cyan-400/40 bg-slate-900 hover:bg-slate-800 text-cyan-200 text-xs font-semibold transition">लॉगिन</button>
+          <button type="button" onclick="openAuthModal('register')" data-i18n="btnRegister" class="px-3 py-1 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-bold transition">नोंदणी</button>
+        `;
+        adminNav.classList.add('hidden');
+      }
+    }
+
+    // Page load var session check kara
+    renderAuthUI();
 
     // 4. Language Switcher
     const i18n = {
